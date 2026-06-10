@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AutoCAD Master Suite · Dr Matari Zakaria</title>
+<meta name="description" content="Application compagnon du livre « Les éléments structuraux sur AutoCAD » — Dr Matari Zakaria. Vidéos, quiz, flashcards et assistant technique." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+:root{
+  --cad:#E94E1F; --cad-dark:#c13d15; --cad-light:#ff6a3d;
+  --gold:#f7b733;
+  --navy:#0c1626; --navy-2:#101f33; --panel:#13233a; --card:#16283f; --card-2:#1b3150;
+  --ink:#eaf0f8; --ink-dim:#9fb1c9; --line:#26405f;
+  --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; --info:#38bdf8;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+  --display:'Sora',sans-serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  --topbar:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body); color:var(--ink); min-height:100vh; overflow-x:hidden;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(233,78,31,.10), transparent 60%),
+    linear-gradient(180deg,var(--navy) 0%, #070d17 100%);
+  background-attachment:fixed;
+}
+/* blueprint grid texture */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(rgba(70,110,160,.06) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(70,110,160,.06) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+[lang="ar"] body, [lang="ar"]{font-family:'IBM Plex Sans Arabic',var(--body);}
+h1,h2,h3,h4,.brand{font-family:var(--display); letter-spacing:-.01em}
+a{color:inherit}
+::selection{background:var(--cad); color:#fff}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:fixed; top:0; left:0; right:0; height:var(--topbar); z-index:1000;
+  display:flex; align-items:center; gap:16px; padding:0 18px;
+  background:rgba(9,16,27,.82); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .logo{display:flex; align-items:center; gap:12px; font-family:var(--display); font-weight:800; font-size:1.05rem}
+.topbar .logo .mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:1.1rem;
+  background:linear-gradient(135deg,var(--cad),var(--cad-dark)); box-shadow:0 6px 16px -6px var(--cad);
+}
+.topbar .logo small{display:block;font-family:var(--body);font-weight:500;font-size:.7rem;color:var(--ink-dim);letter-spacing:.02em}
+.topbar-spacer{flex:1}
+.dz-badge{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:40px;font-size:.78rem;font-weight:600;
+  background:linear-gradient(135deg,rgba(30,58,138,.5),rgba(233,78,31,.35)); border:1px solid var(--gold); cursor:pointer; color:#fff}
+.lang-select{background:var(--navy-2);color:var(--ink);border:1px solid var(--line);border-radius:40px;padding:8px 12px;font-family:var(--body);font-weight:600;cursor:pointer}
+.lang-select:focus{outline:2px solid var(--cad);outline-offset:1px}
+.icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--navy-2);color:var(--ink);cursor:pointer;display:none;place-items:center;font-size:1.1rem}
+
+/* ---------- Layout ---------- */
+.shell{display:grid; grid-template-columns:264px 1fr; min-height:100vh; padding-top:var(--topbar); position:relative; z-index:1}
+.sidebar{
+  position:sticky; top:var(--topbar); align-self:start; height:calc(100vh - var(--topbar));
+  background:linear-gradient(180deg,rgba(12,22,38,.9),rgba(16,31,51,.9));
+  border-right:1px solid var(--line); padding:18px 14px; overflow-y:auto;
+}
+.nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-dim);margin:18px 10px 8px}
+.nav-item{display:flex;align-items:center;gap:13px;padding:11px 14px;border-radius:12px;cursor:pointer;color:var(--ink-dim);font-weight:600;transition:.18s;border:1px solid transparent;position:relative}
+.nav-item i{width:20px;text-align:center;font-size:1rem}
+.nav-item:hover{background:rgba(233,78,31,.10);color:var(--ink)}
+.nav-item.active{background:linear-gradient(90deg,rgba(233,78,31,.22),rgba(233,78,31,.04));color:#fff;border-color:rgba(233,78,31,.45)}
+.nav-item.active::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--cad)}
+.nav-item .chip{margin-inline-start:auto;background:var(--cad);color:#fff;font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:20px}
+.profile{margin-top:22px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.profile .ava{width:58px;height:58px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:1.6rem;background:linear-gradient(135deg,var(--cad),var(--cad-dark))}
+.profile .pname{font-weight:700}
+.profile .prank{font-size:.78rem;color:var(--ink-dim);margin-top:2px}
+.xp-track{height:9px;background:#0c1a2c;border-radius:10px;margin:12px 0 6px;overflow:hidden;border:1px solid var(--line)}
+.xp-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cad),var(--gold));transition:width .5s}
+.xp-text{font-size:.74rem;color:var(--ink-dim)}
+.profile button{margin-top:12px;width:100%}
+
+.main{padding:26px clamp(16px,3vw,38px) 80px; min-width:0}
+.page{display:none; animation:fade .3s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.page-head h1{font-size:clamp(1.5rem,3.2vw,2.1rem);display:flex;align-items:center;gap:12px}
+.page-head h1 i{color:var(--cad)}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--cad-light);font-weight:700}
+
+/* ---------- Buttons ---------- */
+.btn{font-family:var(--body);font-weight:700;border:none;cursor:pointer;border-radius:40px;padding:11px 20px;display:inline-flex;gap:9px;align-items:center;transition:.18s;font-size:.92rem}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn-primary{background:linear-gradient(135deg,var(--cad),var(--cad-dark));color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px -8px var(--cad)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--cad);color:#fff}
+.btn-sm{padding:8px 14px;font-size:.82rem}
+
+/* ---------- Cards ---------- */
+.card{background:linear-gradient(180deg,rgba(22,40,63,.92),rgba(18,33,52,.92));border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:22px;box-shadow:var(--shadow)}
+.card h3{display:flex;align-items:center;gap:10px;font-size:1.12rem;margin-bottom:6px}
+.card h3 i{color:var(--cad)}
+.muted{color:var(--ink-dim)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+
+.stat{background:linear-gradient(180deg,rgba(22,40,63,.92),rgba(18,33,52,.92));border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.stat .v{font-family:var(--display);font-weight:800;font-size:2rem;margin-top:6px}
+.stat .l{color:var(--ink-dim);font-size:.84rem}
+.stat i{font-size:1.6rem}
+
+.tile{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:18px;transition:.18s}
+.tile:hover{border-color:var(--cad);transform:translateY(-3px)}
+.tile i{font-size:1.3rem;color:var(--cad-light)}
+.tile h4{margin:10px 0 4px}
+.tile p{color:var(--ink-dim);font-size:.86rem}
+
+/* ---------- Videos ---------- */
+.video-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.video-card{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.video-frame{position:relative;aspect-ratio:16/9;background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-meta{padding:14px 16px}
+.video-meta .num{font-family:var(--mono);color:var(--cad-light);font-size:.78rem;font-weight:600}
+.video-meta h4{margin:3px 0 4px;font-size:1rem}
+.video-meta p{color:var(--ink-dim);font-size:.83rem}
+.video-meta a{display:inline-flex;gap:6px;align-items:center;margin-top:8px;color:var(--cad-light);font-weight:600;font-size:.82rem;text-decoration:none}
+.video-meta a:hover{text-decoration:underline}
+
+/* ---------- Commands atelier ---------- */
+.search-row{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.input{flex:1;min-width:200px;padding:12px 16px;border-radius:40px;background:#0b1726;border:1px solid var(--line);color:var(--ink);font-family:var(--body)}
+.input:focus{outline:none;border-color:var(--cad)}
+.cmd-detail{background:#0b1726;border:1px solid var(--line);border-inline-start:4px solid var(--cad);border-radius:14px;padding:18px;margin-top:10px}
+.cmd-detail .code{font-family:var(--mono);color:var(--cad-light);font-weight:600}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.filter-chip{padding:7px 14px;border-radius:30px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink-dim);cursor:pointer;font-size:.82rem;font-weight:600;transition:.15s}
+.filter-chip:hover{color:var(--ink)}
+.filter-chip.active{background:var(--cad);color:#fff;border-color:var(--cad)}
+.cmd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:16px;max-height:430px;overflow-y:auto;padding-inline-end:6px}
+.cmd-card{background:rgba(0,0,0,.3);border:1px solid var(--line);border-inline-start:3px solid var(--cad);border-radius:12px;padding:12px;cursor:pointer;transition:.15s}
+.cmd-card:hover{transform:translateY(-2px);border-color:var(--cad)}
+.cmd-card strong{font-family:var(--mono);color:var(--cad-light);font-size:.92rem}
+.cmd-card .sc{float:inline-end;font-family:var(--mono);font-size:.72rem;color:var(--ink-dim)}
+.cmd-card small{display:block;color:var(--ink-dim);font-size:.78rem;margin-top:5px}
+
+/* ---------- Quiz ---------- */
+.quiz-progress{height:8px;background:#0b1726;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px}
+.quiz-progress > div{height:100%;background:linear-gradient(90deg,var(--cad),var(--gold));width:0;transition:width .3s}
+.q-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:var(--ink-dim);font-size:.84rem;margin-bottom:10px}
+.q-cat{font-family:var(--mono);font-size:.72rem;background:rgba(233,78,31,.16);color:var(--cad-light);padding:3px 10px;border-radius:20px;font-weight:600}
+.q-text{font-size:1.25rem;font-weight:600;margin:6px 0 18px;line-height:1.4}
+.opt{display:flex;align-items:center;gap:14px;padding:13px 18px;margin-bottom:10px;background:rgba(0,0,0,.3);border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:.12s}
+.opt:hover{border-color:var(--cad-light)}
+.opt .key{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;background:var(--navy-2);border:1px solid var(--line)}
+.opt.selected{border-color:var(--cad);background:rgba(233,78,31,.16)}
+.opt.correct{border-color:var(--ok);background:rgba(34,197,94,.14)}
+.opt.correct .key{background:var(--ok);color:#04210f}
+.opt.wrong{border-color:var(--err);background:rgba(239,68,68,.12)}
+.opt.wrong .key{background:var(--err);color:#2a0606}
+.explain{margin-top:16px;background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:14px;padding:16px;display:none}
+.explain .ref{display:inline-block;margin-top:8px;font-size:.8rem;color:var(--cad-light);font-family:var(--mono)}
+.quiz-nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+/* ---------- Flashcards ---------- */
+.flash{perspective:1400px;min-height:300px;cursor:pointer;margin-bottom:6px}
+.flash-inner{position:relative;width:100%;min-height:300px;transition:transform .6s;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flash-front{background:linear-gradient(160deg,var(--card-2),var(--card))}
+.flash-back{background:linear-gradient(160deg,#15324f,#0e2034);transform:rotateY(180deg)}
+.flash-front .hint{margin-top:18px;color:var(--ink-dim);font-size:.85rem}
+.flash-q{font-size:1.35rem;font-weight:600;line-height:1.4}
+.flash-a{font-size:1.15rem;font-weight:600;color:var(--cad-light);margin-bottom:10px}
+.rate-row{display:flex;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.rate{padding:9px 18px;border-radius:30px;border:none;color:#fff;font-weight:700;cursor:pointer}
+
+/* ---------- Quests ---------- */
+.quest{background:linear-gradient(180deg,rgba(22,40,63,.92),rgba(18,33,52,.92));border:1px solid var(--line);border-radius:16px;padding:20px}
+.quest.done{border-color:var(--ok)}
+.quest .state{margin-top:10px;font-weight:700;font-size:.86rem}
+
+/* ---------- Assistant ---------- */
+textarea.input{border-radius:16px;min-height:90px;resize:vertical;width:100%}
+.ai-suggest{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.ai-suggest button{background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--ink-dim);border-radius:30px;padding:7px 13px;cursor:pointer;font-size:.8rem}
+.ai-suggest button:hover{color:#fff;border-color:var(--cad)}
+.ai-resp{margin-top:18px;background:#0b1726;border:1px solid var(--line);border-inline-start:4px solid var(--cad);border-radius:14px;padding:18px;display:none;line-height:1.6}
+.ai-resp strong{color:var(--cad-light)}
+
+/* ---------- Misc ---------- */
+.toast-wrap{position:fixed;bottom:22px;inset-inline-end:22px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+.toast{background:#13233a;border:1px solid var(--line);border-inline-start:5px solid var(--cad);border-radius:14px;padding:12px 18px;display:flex;gap:10px;align-items:center;font-weight:600;box-shadow:var(--shadow);animation:slidein .25s ease}
+@keyframes slidein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.modal-bg{position:fixed;inset:0;background:rgba(4,8,15,.86);display:none;align-items:center;justify-content:center;z-index:9998;padding:18px}
+.modal{background:var(--panel);border:1px solid var(--cad);border-radius:22px;padding:28px;max-width:460px;width:100%}
+.modal h2{margin-bottom:6px}
+.fld{width:100%;padding:12px 16px;border-radius:12px;background:#0b1726;border:1px solid var(--line);color:var(--ink);margin:14px 0;font-family:var(--body)}
+.spinner{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;vertical-align:-3px;margin-inline-end:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fab{position:fixed;bottom:22px;inset-inline-start:22px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;color:#fff;cursor:pointer;z-index:996;border:2px solid #fff;
+  background:linear-gradient(135deg,var(--cad),var(--cad-light));box-shadow:0 8px 20px -6px var(--cad);animation:float 3.2s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ---------- RTL ---------- */
+[dir="rtl"] .nav-item.active::before{left:auto;right:0}
+[dir="rtl"] .topbar .logo .mark{order:2}
+
+/* ---------- Responsive ---------- */
+.scrim{position:fixed;inset:var(--topbar) 0 0 0;background:rgba(0,0,0,.5);z-index:998;display:none}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;top:var(--topbar);inset-inline-start:0;width:264px;z-index:999;transform:translateX(-110%);transition:transform .25s}
+  [dir="rtl"] .sidebar{transform:translateX(110%)}
+  .sidebar.open{transform:none}
+  .icon-btn{display:grid}
+  .topbar .logo small{display:none}
+  .scrim.show{display:block}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  <div class="logo">
+    <span class="mark"><i class="fas fa-drafting-compass"></i></span>
+    <span>AutoCAD Master Suite<small data-i18n="brand_sub">Dr Matari Zakaria · Dessin & béton armé 🇩🇿</small></span>
+  </div>
+  <div class="topbar-spacer"></div>
+  <select class="lang-select" id="langSelect" aria-label="Langue">
+    <option value="fr">🇫🇷 FR</option>
+    <option value="en">🇬🇧 EN</option>
+    <option value="ar">🇩🇿 AR</option>
+  </select>
+  <div class="dz-badge" id="dzBadge"><i class="fas fa-book-open"></i><span data-i18n="badge">Le savoir partagé</span></div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="nav-section" data-i18n="nav_learn">Apprentissage</div>
+    <div class="nav-item active" data-page="dashboard"><i class="fas fa-gauge-high"></i><span data-i18n="nav_dashboard">Tableau de bord</span></div>
+    <div class="nav-item" data-page="videos"><i class="fas fa-circle-play"></i><span data-i18n="nav_videos">Vidéos du cours</span><span class="chip" id="videoChip">6</span></div>
+    <div class="nav-item" data-page="atelier"><i class="fas fa-terminal"></i><span data-i18n="nav_atelier">Atelier commandes</span></div>
+    <div class="nav-section" data-i18n="nav_practice">Entraînement</div>
+    <div class="nav-item" data-page="quiz"><i class="fas fa-circle-question"></i><span data-i18n="nav_quiz">Quiz</span><span class="chip" id="quizChip">0</span></div>
+    <div class="nav-item" data-page="flashcards"><i class="fas fa-clone"></i><span data-i18n="nav_flash">Flashcards</span></div>
+    <div class="nav-item" data-page="quests"><i class="fas fa-trophy"></i><span data-i18n="nav_quests">Quêtes</span></div>
+    <div class="nav-item" data-page="assistant"><i class="fas fa-robot"></i><span data-i18n="nav_ai">Assistant technique</span></div>
+
+    <div class="profile">
+      <div class="ava">📐</div>
+      <div class="pname" id="pName" data-i18n="default_name">Ingénieur BTP</div>
+      <div class="prank"><span data-i18n="level">Niveau</span> <span id="pLevel">1</span> · <span id="pRank">Apprenti</span></div>
+      <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+      <div class="xp-text"><span id="pXP">0</span> XP</div>
+      <button class="btn btn-ghost btn-sm" id="editBtn"><i class="fas fa-user-pen"></i> <span data-i18n="edit_profile">Modifier le profil</span></button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="toast-wrap" id="toasts"></div>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" data-i18n="companion">Application compagnon du livre</div>
+          <h1><i class="fas fa-gauge-high"></i> <span data-i18n="nav_dashboard">Tableau de bord</span></h1>
+        </div>
+        <button class="btn btn-primary" onclick="nav('quiz')"><i class="fas fa-play"></i> <span data-i18n="start_quiz">Démarrer le quiz</span></button>
+      </div>
+      <div class="grid g4">
+        <div class="stat"><i class="fas fa-circle-question" style="color:var(--cad)"></i><div class="v" id="sQuestions">0</div><div class="l" data-i18n="s_questions">Questions</div></div>
+        <div class="stat"><i class="fas fa-circle-check" style="color:var(--ok)"></i><div class="v" id="sCorrect">0</div><div class="l" data-i18n="s_correct">Bonnes réponses</div></div>
+        <div class="stat"><i class="fas fa-bolt" style="color:var(--gold)"></i><div class="v" id="sXP">0</div><div class="l">XP</div></div>
+        <div class="stat"><i class="fas fa-circle-play" style="color:var(--info)"></i><div class="v" id="sVideos">6</div><div class="l" data-i18n="nav_videos">Vidéos</div></div>
+      </div>
+      <div class="card" style="margin-top:22px">
+        <h3><i class="fas fa-book"></i> <span data-i18n="book_title">Les éléments structuraux sur AutoCAD</span></h3>
+        <p class="muted" data-i18n="book_desc">Cette application accompagne le livre et la série de vidéos. Révisez chaque chapitre, testez-vous avec le quiz et posez vos questions à l’assistant technique.</p>
+        <div class="grid g2" style="margin-top:16px">
+          <div class="tile"><i class="fas fa-layer-group"></i><h4 data-i18n="m1_t">Outils de base</h4><p data-i18n="m1_d">Calques, ORTHO, blocs, sélection, accrochages</p></div>
+          <div class="tile"><i class="fas fa-ruler-combined"></i><h4 data-i18n="m2_t">Éléments de structure</h4><p data-i18n="m2_d">Poteaux, poutres, poutrelles, balcons</p></div>
+          <div class="tile"><i class="fas fa-scissors"></i><h4 data-i18n="m3_t">Coupes & cotations</h4><p data-i18n="m3_d">Coupes, échelles, styles de cote</p></div>
+          <div class="tile"><i class="fas fa-grip-lines"></i><h4 data-i18n="m4_t">Ferraillage</h4><p data-i18n="m4_d">Barres, enrobage, répartition, RPA</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section id="videos" class="page">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" data-i18n="series">Série officielle</div>
+          <h1><i class="fas fa-circle-play"></i> <span data-i18n="nav_videos">Vidéos du cours</span></h1>
+        </div>
+      </div>
+      <p class="muted" style="margin-bottom:18px" data-i18n="videos_intro">Les vidéos originales du Dr Matari. Cliquez pour lire directement, ou ouvrez-les sur YouTube.</p>
+      <div class="video-grid" id="videoGrid"></div>
+    </section>
+
+    <!-- ATELIER -->
+    <section id="atelier" class="page">
+      <div class="page-head"><div><div class="eyebrow" data-i18n="reference">Référence</div><h1><i class="fas fa-terminal"></i> <span data-i18n="nav_atelier">Atelier commandes</span></h1></div></div>
+      <div class="card">
+        <h3><i class="fas fa-magnifying-glass"></i> <span data-i18n="cmd_search">Rechercher une commande</span></h3>
+        <p class="muted" data-i18n="cmd_hint">Tapez une commande ou un raccourci (LINE, TRIM, OFFSET, LAYER…).</p>
+        <div class="search-row">
+          <input class="input" id="cmdInput" placeholder="LINE, TR, OFFSET, LAYER, HATCH…">
+          <button class="btn btn-primary" id="cmdBtn"><i class="fas fa-terminal"></i> <span data-i18n="search">Rechercher</span></button>
+        </div>
+        <div class="cmd-detail" id="cmdDetail"><i class="fas fa-circle-info"></i> <span data-i18n="cmd_placeholder">Sélectionnez une commande ci-dessous ou lancez une recherche.</span></div>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-list"></i> <span data-i18n="cmd_repo">Répertoire des commandes</span> <span class="muted" id="cmdCount" style="font-size:.9rem"></span></h3>
+        <div class="cmd-grid" id="cmdGrid"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="page">
+      <div class="page-head"><div><div class="eyebrow" data-i18n="evaluation">Évaluation</div><h1><i class="fas fa-circle-question"></i> <span data-i18n="nav_quiz">Quiz</span></h1></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" id="shuffleBtn"><i class="fas fa-shuffle"></i> <span data-i18n="shuffle">Mélanger</span></button>
+          <button class="btn btn-ghost btn-sm" id="wrongBtn"><i class="fas fa-rotate-left"></i> <span data-i18n="review_wrong">Réviser mes erreurs</span></button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="toolbar" id="quizFilters"></div>
+        <div class="quiz-progress"><div id="quizBar"></div></div>
+        <div class="q-meta"><span class="q-cat" id="qCat"></span><span id="qIndex"></span></div>
+        <div class="q-text" id="qText"></div>
+        <div id="qOpts"></div>
+        <div class="explain" id="qExplain"></div>
+        <div class="quiz-nav">
+          <button class="btn btn-ghost" id="prevQ"><i class="fas fa-chevron-left"></i> <span data-i18n="prev">Précédent</span></button>
+          <button class="btn btn-primary" id="submitQ"><span data-i18n="validate">Valider</span></button>
+          <button class="btn btn-ghost" id="nextQ"><span data-i18n="next">Suivant</span> <i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section id="flashcards" class="page">
+      <div class="page-head"><div><div class="eyebrow" data-i18n="memorize">Mémorisation</div><h1><i class="fas fa-clone"></i> <span data-i18n="nav_flash">Flashcards</span></h1></div>
+        <span class="muted" id="flashCount"></span>
+      </div>
+      <div class="flash" id="flash" onclick="flipCard()">
+        <div class="flash-inner" id="flashInner">
+          <div class="flash-face flash-front"><div class="flash-q" id="flashQ"></div><div class="hint"><i class="fas fa-hand-pointer"></i> <span data-i18n="tap_reveal">Touchez pour révéler</span></div></div>
+          <div class="flash-face flash-back"><div class="flash-a" id="flashA"></div><div class="muted" id="flashE"></div><div class="explain ref" style="display:block;border:0;padding:0;background:0;margin-top:10px"><i class="fas fa-book"></i> <span id="flashR"></span></div></div>
+        </div>
+      </div>
+      <div class="rate-row">
+        <button class="rate" style="background:var(--err)" onclick="rateCard(1)">😓 <span data-i18n="hard">Difficile</span></button>
+        <button class="rate" style="background:var(--warn)" onclick="rateCard(2)">😐 <span data-i18n="medium">Moyen</span></button>
+        <button class="rate" style="background:var(--ok)" onclick="rateCard(3)">😎 <span data-i18n="easy">Facile</span></button>
+      </div>
+    </section>
+
+    <!-- QUESTS -->
+    <section id="quests" class="page">
+      <div class="page-head"><div><div class="eyebrow" data-i18n="progression">Progression</div><h1><i class="fas fa-trophy"></i> <span data-i18n="nav_quests">Quêtes</span></h1></div>
+        <span class="muted"><span data-i18n="completed">Complétées</span> : <span id="questsDone">0</span>/<span id="questsTotal">0</span></span>
+      </div>
+      <div class="grid g3" id="questsGrid"></div>
+    </section>
+
+    <!-- ASSISTANT -->
+    <section id="assistant" class="page">
+      <div class="page-head"><div><div class="eyebrow">IA</div><h1><i class="fas fa-robot"></i> <span data-i18n="nav_ai">Assistant technique</span></h1></div></div>
+      <div class="card">
+        <h3><i class="fas fa-microchip"></i> <span data-i18n="ai_title">Posez votre question</span></h3>
+        <p class="muted" data-i18n="ai_hint">Commandes AutoCAD, poteaux, poutres, fondations, ferraillage, RPA, cotations… (FR / EN / AR)</p>
+        <textarea class="input" id="aiQ" placeholder=""></textarea>
+        <div class="ai-suggest" id="aiSuggest"></div>
+        <button class="btn btn-primary" id="aiBtn"><i class="fas fa-paper-plane"></i> <span data-i18n="ask">Interroger</span></button>
+        <div class="ai-resp" id="aiResp"></div>
+        <p class="muted" style="margin-top:14px;font-size:.8rem" data-i18n="ai_note">Assistant local basé sur le contenu du cours. Pour des cas réels, vérifiez toujours les normes en vigueur (BAEL/Eurocode/RPA).</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<button class="fab" id="fab" title="Astuce"><i class="fas fa-lightbulb"></i></button>
+
+<!-- PROFILE MODAL -->
+<div class="modal-bg" id="profileModal">
+  <div class="modal">
+    <h2 data-i18n="edit_profile">Modifier le profil</h2>
+    <p class="muted" data-i18n="your_name">Votre nom</p>
+    <input class="fld" id="modalName" placeholder="...">
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-primary" id="saveName"><span data-i18n="save">Enregistrer</span></button>
+      <button class="btn btn-ghost" onclick="closeModal()"><span data-i18n="cancel">Annuler</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   AutoCAD Master Suite — v2 · Dr Matari Zakaria
+   Application compagnon du livre « Les éléments structuraux sur AutoCAD »
+   ===================================================================== */
+
+/* ---------- 1. VIDÉOS (modifiez librement titres / thèmes / ordre) ---------- */
+const VIDEOS = [
+  { id: "sgrioOmynfA", title: "Vidéo 1", theme: "Lecture des plans & mise en place" },
+  { id: "LsmmzFWxlbc", title: "Vidéo 2", theme: "Poteaux & axes" },
+  { id: "jpfK_UAnnJ8", title: "Vidéo 3", theme: "Poutres & poutrelles" },
+  { id: "4UhPROg6W_c", title: "Vidéo 4", theme: "Balcons & dalles pleines" },
+  { id: "D7SPj8P6QHI", title: "Vidéo 5", theme: "Coupes, échelles & cotations" },
+  { id: "ZF-S5HQuc-Y", title: "Vidéo 6", theme: "Ferraillage" },
+];
+
+/* ---------- 2. INTERNATIONALISATION ---------- */
+const I18N = {
+  fr: {
+    brand_sub:"Dr Matari Zakaria · Dessin & béton armé 🇩🇿", badge:"Le savoir partagé",
+    nav_learn:"Apprentissage", nav_dashboard:"Tableau de bord", nav_videos:"Vidéos du cours",
+    nav_atelier:"Atelier commandes", nav_practice:"Entraînement", nav_quiz:"Quiz",
+    nav_flash:"Flashcards", nav_quests:"Quêtes", nav_ai:"Assistant technique",
+    level:"Niveau", edit_profile:"Modifier le profil", default_name:"Ingénieur BTP",
+    companion:"Application compagnon du livre", start_quiz:"Démarrer le quiz",
+    s_questions:"Questions", s_correct:"Bonnes réponses",
+    book_title:"Les éléments structuraux sur AutoCAD",
+    book_desc:"Cette application accompagne le livre et la série de vidéos. Révisez chaque chapitre, testez-vous avec le quiz et posez vos questions à l’assistant technique.",
+    m1_t:"Outils de base", m1_d:"Calques, ORTHO, blocs, sélection, accrochages",
+    m2_t:"Éléments de structure", m2_d:"Poteaux, poutres, poutrelles, balcons",
+    m3_t:"Coupes & cotations", m3_d:"Coupes, échelles, styles de cote",
+    m4_t:"Ferraillage", m4_d:"Barres, enrobage, répartition, RPA",
+    series:"Série officielle", videos_intro:"Les vidéos originales du Dr Matari. Cliquez pour lire directement, ou ouvrez-les sur YouTube.",
+    watch_yt:"Ouvrir sur YouTube", reference:"Référence",
+    cmd_search:"Rechercher une commande", cmd_hint:"Tapez une commande ou un raccourci (LINE, TRIM, OFFSET, LAYER…).",
+    search:"Rechercher", cmd_placeholder:"Sélectionnez une commande ci-dessous ou lancez une recherche.",
+    cmd_repo:"Répertoire des commandes", cmd_notfound:"Commande introuvable. Consultez la liste ci-dessous.",
+    shortcut:"Raccourci", chapter:"Chapitre",
+    evaluation:"Évaluation", shuffle:"Mélanger", review_wrong:"Réviser mes erreurs",
+    prev:"Précédent", validate:"Valider", next:"Suivant", all:"Tout",
+    pick_answer:"Choisissez une réponse", already:"Déjà répondue",
+    correct_msg:"Bonne réponse ! +20 XP", wrong_msg:"Réponse incorrecte", explanation:"Explication",
+    no_wrong:"Aucune erreur à réviser — bravo !",
+    memorize:"Mémorisation", tap_reveal:"Touchez pour révéler", hard:"Difficile", medium:"Moyen", easy:"Facile",
+    rated:"Évaluée +10 XP",
+    progression:"Progression", completed:"Complétées",
+    ai_title:"Posez votre question", ai_hint:"Commandes AutoCAD, poteaux, poutres, fondations, ferraillage, RPA, cotations… (FR / EN / AR)",
+    ask:"Interroger", thinking:"Réflexion en cours…",
+    ai_note:"Assistant local basé sur le contenu du cours. Pour des cas réels, vérifiez toujours les normes en vigueur (BAEL/Eurocode/RPA).",
+    your_name:"Votre nom", save:"Enregistrer", cancel:"Annuler",
+    levelup:"Niveau {n} atteint !", quest_done:"Quête accomplie : {n}",
+    tip:"Révisez avec les vidéos, le quiz et les flashcards. Bon courage !",
+    apprenti:"Apprenti", dessinateur:"Dessinateur", expert:"Expert CAO",
+    ai_placeholder:"Ex : Quel est l’espacement des cadres en zone nodale ?",
+  },
+  en: {
+    brand_sub:"Dr Matari Zakaria · Drafting & RC design 🇩🇿", badge:"Shared knowledge",
+    nav_learn:"Learning", nav_dashboard:"Dashboard", nav_videos:"Course videos",
+    nav_atelier:"Command workshop", nav_practice:"Practice", nav_quiz:"Quiz",
+    nav_flash:"Flashcards", nav_quests:"Quests", nav_ai:"Technical assistant",
+    level:"Level", edit_profile:"Edit profile", default_name:"Civil Engineer",
+    companion:"Companion app to the book", start_quiz:"Start the quiz",
+    s_questions:"Questions", s_correct:"Correct answers",
+    book_title:"Structural elements in AutoCAD",
+    book_desc:"This app accompanies the book and the video series. Review each chapter, test yourself with the quiz, and ask the technical assistant.",
+    m1_t:"Core tools", m1_d:"Layers, ORTHO, blocks, selection, snaps",
+    m2_t:"Structural elements", m2_d:"Columns, beams, joists, balconies",
+    m3_t:"Sections & dimensions", m3_d:"Sections, scales, dimension styles",
+    m4_t:"Reinforcement", m4_d:"Bars, cover, distribution, seismic code",
+    series:"Official series", videos_intro:"Dr Matari's original videos. Click to play, or open them on YouTube.",
+    watch_yt:"Open on YouTube", reference:"Reference",
+    cmd_search:"Search a command", cmd_hint:"Type a command or shortcut (LINE, TRIM, OFFSET, LAYER…).",
+    search:"Search", cmd_placeholder:"Pick a command below or run a search.",
+    cmd_repo:"Command directory", cmd_notfound:"Command not found. Browse the list below.",
+    shortcut:"Shortcut", chapter:"Chapter",
+    evaluation:"Assessment", shuffle:"Shuffle", review_wrong:"Review my mistakes",
+    prev:"Previous", validate:"Submit", next:"Next", all:"All",
+    pick_answer:"Pick an answer", already:"Already answered",
+    correct_msg:"Correct! +20 XP", wrong_msg:"Incorrect answer", explanation:"Explanation",
+    no_wrong:"No mistakes to review — well done!",
+    memorize:"Memorization", tap_reveal:"Tap to reveal", hard:"Hard", medium:"Medium", easy:"Easy",
+    rated:"Rated +10 XP",
+    progression:"Progression", completed:"Completed",
+    ai_title:"Ask your question", ai_hint:"AutoCAD commands, columns, beams, foundations, reinforcement, seismic code, dimensions… (FR / EN / AR)",
+    ask:"Ask", thinking:"Thinking…",
+    ai_note:"Local assistant based on the course content. For real cases, always check the applicable codes (ACI/Eurocode/RPA).",
+    your_name:"Your name", save:"Save", cancel:"Cancel",
+    levelup:"Level {n} reached!", quest_done:"Quest completed: {n}",
+    tip:"Review with the videos, quiz and flashcards. Good luck!",
+    apprenti:"Apprentice", dessinateur:"Drafter", expert:"CAD Expert",
+    ai_placeholder:"E.g. What is the stirrup spacing in nodal zones?",
+  },
+  ar: {
+    brand_sub:"الدكتور ماطري زكريا · الرسم والخرسانة المسلحة 🇩🇿", badge:"المعرفة المشتركة",
+    nav_learn:"التعلّم", nav_dashboard:"لوحة التحكم", nav_videos:"فيديوهات الدورة",
+    nav_atelier:"ورشة الأوامر", nav_practice:"التدريب", nav_quiz:"اختبار",
+    nav_flash:"بطاقات", nav_quests:"المهام", nav_ai:"المساعد التقني",
+    level:"المستوى", edit_profile:"تعديل الملف", default_name:"مهندس مدني",
+    companion:"تطبيق مرافق للكتاب", start_quiz:"ابدأ الاختبار",
+    s_questions:"أسئلة", s_correct:"إجابات صحيحة",
+    book_title:"العناصر الإنشائية في أوتوكاد",
+    book_desc:"هذا التطبيق يرافق الكتاب وسلسلة الفيديوهات. راجع كل فصل، واختبر نفسك، واسأل المساعد التقني.",
+    m1_t:"الأدوات الأساسية", m1_d:"الطبقات، ORTHO، البلوكات، التحديد، الالتقاط",
+    m2_t:"العناصر الإنشائية", m2_d:"أعمدة، جسور، أعصاب، شُرفات",
+    m3_t:"القطاعات والأبعاد", m3_d:"القطاعات، المقاييس، أنماط البعد",
+    m4_t:"التسليح", m4_d:"الأسياخ، الغطاء، التوزيع، RPA",
+    series:"السلسلة الرسمية", videos_intro:"فيديوهات الدكتور ماطري الأصلية. اضغط للتشغيل أو افتحها على يوتيوب.",
+    watch_yt:"افتح على يوتيوب", reference:"مرجع",
+    cmd_search:"ابحث عن أمر", cmd_hint:"اكتب أمرًا أو اختصارًا (LINE, TRIM, OFFSET, LAYER…).",
+    search:"بحث", cmd_placeholder:"اختر أمرًا أدناه أو ابدأ بحثًا.",
+    cmd_repo:"دليل الأوامر", cmd_notfound:"الأمر غير موجود. تصفّح القائمة أدناه.",
+    shortcut:"اختصار", chapter:"فصل",
+    evaluation:"تقييم", shuffle:"خلط", review_wrong:"راجع أخطائي",
+    prev:"السابق", validate:"تحقّق", next:"التالي", all:"الكل",
+    pick_answer:"اختر إجابة", already:"تمت الإجابة",
+    correct_msg:"إجابة صحيحة! ‎+20 XP", wrong_msg:"إجابة خاطئة", explanation:"الشرح",
+    no_wrong:"لا أخطاء للمراجعة — أحسنت!",
+    memorize:"الحفظ", tap_reveal:"اضغط للكشف", hard:"صعب", medium:"متوسط", easy:"سهل",
+    rated:"تم التقييم ‎+10 XP",
+    progression:"التقدّم", completed:"المنجزة",
+    ai_title:"اطرح سؤالك", ai_hint:"أوامر أوتوكاد، أعمدة، جسور، أساسات، تسليح، RPA، أبعاد… (FR / EN / AR)",
+    ask:"اسأل", thinking:"جارٍ التفكير…",
+    ai_note:"مساعد محلي مبني على محتوى الدورة. للحالات الواقعية تحقّق دائمًا من الأكواد المعتمدة (BAEL/Eurocode/RPA).",
+    your_name:"اسمك", save:"حفظ", cancel:"إلغاء",
+    levelup:"تم بلوغ المستوى {n}!", quest_done:"تم إنجاز المهمة: {n}",
+    tip:"راجع عبر الفيديوهات والاختبار والبطاقات. بالتوفيق!",
+    apprenti:"مبتدئ", dessinateur:"رسّام", expert:"خبير CAD",
+    ai_placeholder:"مثال: ما تباعد الكانات في المناطق العقدية؟",
+  }
+};
+let lang = "fr";
+function t(key){ return (I18N[lang] && I18N[lang][key]) || I18N.fr[key] || key; }
+function applyI18n(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if(I18N[lang] && I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+  });
+  document.getElementById("aiQ").placeholder = t("ai_placeholder");
+  document.getElementById("pRank").textContent = rankLabel();
+  renderVideos(); renderQuizFilters(); loadQuiz(); renderQuests(); buildAiSuggest();
+}
+
+/* ---------- 3. COMMANDES AUTOCAD ---------- */
+const COMMANDS = [
+  ["LINE","L","Dessin","Trace des segments de droite reliés.","2"],
+  ["PLINE","PL","Dessin","Polyligne 2D (segments + arcs) traités comme une seule entité.","6"],
+  ["CIRCLE","C","Dessin","Cercle par centre+rayon, diamètre, 2 ou 3 points.","6"],
+  ["ARC","A","Dessin","Arc de cercle selon plusieurs méthodes.","6"],
+  ["RECTANG","REC","Dessin","Rectangle ; Tab pour passer d’une dimension à l’autre.","6"],
+  ["POINT","PO","Dessin","Point/nœud, utile comme repère d’accrochage.","5"],
+  ["TRIM","TR","Modif","Ajuste (coupe) un objet jusqu’à une limite.","6"],
+  ["EXTEND","EX","Modif","Prolonge un objet jusqu’à une frontière.","7"],
+  ["OFFSET","O","Modif","Décale : copie parallèle à une distance donnée.","6"],
+  ["COPY","CO","Modif","Copie un ou plusieurs objets.","7"],
+  ["MOVE","M","Modif","Déplace des objets.","7"],
+  ["MIRROR","MI","Modif","Symétrie autour d’un axe (axes, nappe inférieure).","6"],
+  ["ROTATE","RO","Modif","Fait pivoter des objets.","6"],
+  ["SCALE","SC","Modif","Met à l’échelle (agrandit/réduit) d’un facteur.","11"],
+  ["STRETCH","S","Modif","Étire les objets sélectionnés par capture.","7"],
+  ["ERASE","E","Modif","Supprime des objets.","4"],
+  ["EXPLODE","X","Modif","Décompose un bloc/polyligne en entités simples.","3"],
+  ["JOIN","J","Modif","Réunit plusieurs segments en une seule entité.","7"],
+  ["FILLET","F","Modif","Raccord/congé entre deux objets.","6"],
+  ["ARRAY","AR","Modif","Réseau : copies régulières (poutrelles, barres).","8"],
+  ["MATCHPROP","MA","Modif","Copier les propriétés d’un objet vers un autre.","6"],
+  ["HATCH","H","Habillage","Remplit une zone fermée (béton, acier, solide).","6"],
+  ["LAYER","LA","Organisation","Gestionnaire des calques (couleur, type, épaisseur).","1"],
+  ["LINETYPE","LT","Organisation","Charge et règle les types de ligne (axes).","1"],
+  ["BLOCK","B","Bloc","Crée un bloc à partir d’objets sélectionnés.","3"],
+  ["INSERT","I","Bloc","Insère un bloc existant.","3"],
+  ["DIMLINEAR","DLI","Cotation","Cote linéaire (horizontale/verticale).","12"],
+  ["DIMALIGNED","DAL","Cotation","Cote alignée, parallèle à l’objet.","12"],
+  ["DIMANGULAR","DAN","Cotation","Cote angulaire.","12"],
+  ["DIMRADIUS","DRA","Cotation","Cote de rayon.","12"],
+  ["DIMDIAMETER","DDI","Cotation","Cote de diamètre.","12"],
+  ["DIMSTYLE","D","Cotation","Crée/modifie les styles de cotation.","12"],
+  ["TEXT","DT","Texte","Texte monoligne (repères, bulles d’axes).","6"],
+  ["MTEXT","MT","Texte","Bloc de texte multiligne.","6"],
+  ["REGEN","RE","Affichage","Régénère l’affichage (corrige les cercles rouges de hachure).","9"],
+  ["ZOOM","Z","Affichage","Modifie l’affichage (zoom étendu, fenêtre…).","—"],
+  ["PAN","P","Affichage","Déplace la vue sans zoomer.","—"],
+  ["OSNAP","F3","Précision","Active/désactive les accrochages aux objets.","5"],
+  ["ORTHO","F8","Précision","Force le tracé horizontal/vertical.","2"],
+  ["PURGE","PU","Gestion","Supprime les éléments inutilisés du dessin.","3"],
+  ["PLOT","Ctrl+P","Sortie","Boîte de dialogue d’impression/traçage.","—"],
+];
+const CMD_CATS = ["Dessin","Modif","Cotation","Bloc","Organisation","Habillage","Texte","Précision","Affichage","Gestion","Sortie"];
+
+/* ---------- 4. QUIZ (banque réelle) ---------- */
+const QUIZ = [
+  // Calques
+  {cat:"Calques", q:"Avant de dessiner un nouvel élément, que faut-il créer en premier ?", o:["Le calque de l’élément","Une cotation","Un bloc","Une coupe"], c:0, e:"Chaque famille d’éléments a son calque (couleur, type de ligne, épaisseur).", r:"Ch. 1 — Les calques"},
+  {cat:"Calques", q:"Pour qu’un objet hérite de la couleur et du type de ligne de son calque, sur quoi régler ses propriétés ?", o:["DuCalque","DuBloc","Rouge","Continu"], c:0, e:"« DuCalque » fait suivre automatiquement les propriétés du calque.", r:"Ch. 1 — Les calques"},
+  {cat:"Calques", q:"Le type de ligne « axe » n’apparaît pas dans la liste. Que faire ?", o:["Le charger via « Autre… » puis « Charger »","Redémarrer AutoCAD","Le dessiner à la main","Changer de calque"], c:0, e:"On charge le type depuis le gestionnaire des types de ligne.", r:"Ch. 1 — Les calques"},
+  {cat:"Calques", q:"Un axe s’affiche en trait continu au lieu de tirets. Que faut-il régler ?", o:["L’échelle du type de ligne","La couleur","L’épaisseur","Le calque 0"], c:0, e:"Le facteur d’échelle commande la longueur des tirets.", r:"Ch. 1 — Les calques"},
+  // Outils
+  {cat:"Outils de base", q:"Quelle touche active/désactive le mode ORTHO ?", o:["F8","F3","F1","Tab"], c:0, e:"F8 bascule le mode orthogonal.", r:"Ch. 2 — ORTHO"},
+  {cat:"Outils de base", q:"Que force le mode ORTHO ?", o:["Le tracé horizontal ou vertical","Les arcs","Les hachures","L’accrochage au centre"], c:0, e:"ORTHO empêche les lignes obliques involontaires.", r:"Ch. 2 — ORTHO"},
+  {cat:"Outils de base", q:"Comment sélectionner d’un coup tous les objets de même type ?", o:["Clic droit ▸ Sélection similaire","Double-clic","Ctrl+A puis Suppr","Échap"], c:0, e:"« Sélection similaire » capte tous les objets identiques.", r:"Ch. 4 — La sélection"},
+  {cat:"Outils de base", q:"Comment retirer un objet d’une sélection en cours ?", o:["Maintenir Maj (Shift) et cliquer dessus","Appuyer sur Entrée","Clic droit","Ctrl+Z"], c:0, e:"Maj + clic désélectionne sans tout recommencer.", r:"Ch. 4 — La sélection"},
+  {cat:"Outils de base", q:"Quel accrochage capte le centre d’un segment ?", o:["Milieu","Extrémité","Nœud","Quadrant"], c:0, e:"« Milieu » pointe le centre du segment survolé.", r:"Ch. 5 — Accrochages"},
+  {cat:"Outils de base", q:"Quel accrochage capte le centre d’une forme fermée (carré) ?", o:["Centre géométrique","Extrémité","Intersection","Perpendiculaire"], c:0, e:"Idéal pour l’axe central d’un poteau.", r:"Ch. 5 — Accrochages"},
+  // Blocs
+  {cat:"Blocs", q:"Quelle commande sépare un bloc en ses éléments d’origine ?", o:["Décomposer (X)","Joindre","Bloc","Insérer"], c:0, e:"DÉCOMPOSER (X) casse le bloc en entités simples.", r:"Ch. 3 — Les blocs"},
+  {cat:"Blocs", q:"Autre façon d’éditer un bloc sans le décomposer ?", o:["Double-clic ▸ Modifier la définition du bloc","Le supprimer","Le copier","REGEN"], c:0, e:"Le double-clic ouvre l’éditeur de bloc.", r:"Ch. 3 — Les blocs"},
+  {cat:"Blocs", q:"Quel est l’intérêt principal d’un bloc ?", o:["Manipuler/copier/mettre à l’échelle plusieurs objets en une fois","Changer la couleur","Imprimer plus vite","Réduire le poids du fichier uniquement"], c:0, e:"Le bloc regroupe les éléments en un seul objet.", r:"Ch. 3 — Les blocs"},
+  // Poteaux
+  {cat:"Poteaux", q:"Quelles sont les deux méthodes pour dessiner un poteau ?", o:["Réutiliser le bloc existant / le tracer","Le calculer / l’imprimer","Le hachurer / le coter","L’insérer / le supprimer"], c:0, e:"Bloc de l’architecte, ou tracé à la polyligne/rectangle.", r:"Ch. 6 — Les poteaux"},
+  {cat:"Poteaux", q:"Avec la commande Rectangle, quelle touche passe à la 2ᵉ dimension ?", o:["Tab","Entrée","Espace","Maj"], c:0, e:"Tab bascule entre les deux dimensions saisies.", r:"Ch. 6 — Les poteaux"},
+  {cat:"Poteaux", q:"Quelle commande crée un contour parallèle (épaisseur) ?", o:["Décaler (OFFSET)","Étirer","Rotation","Miroir"], c:0, e:"OFFSET crée un contour à distance donnée.", r:"Ch. 6 — Les poteaux"},
+  {cat:"Poteaux", q:"Comment tracer les axes symétriques d’un poteau ?", o:["Commande Miroir","Commande Texte","Commande Hachure","Commande Zoom"], c:0, e:"On reflète l’axe par symétrie autour du centre.", r:"Ch. 6 — Les poteaux"},
+  {cat:"Poteaux", q:"À la fin d’un Miroir, faut-il effacer l’objet source si on veut le conserver ?", o:["Non","Oui","Toujours","Cela n’a pas d’importance"], c:0, e:"Répondre « Non » garde la ligne d’origine.", r:"Ch. 6 — Les poteaux"},
+  {cat:"Poteaux", q:"Quelle commande reporte les propriétés d’un objet sur un autre ?", o:["Copier les propriétés (MATCHPROP)","Bloc","Joindre","Purger"], c:0, e:"MATCHPROP copie type de ligne, couleur, épaisseur…", r:"Ch. 6 — Les poteaux"},
+  {cat:"Poteaux", q:"Avec quelle commande écrit-on le repère dans une bulle d’axe ?", o:["Texte","Hachure","Cercle","Décaler"], c:0, e:"On dessine la bulle au Cercle, on écrit au Texte.", r:"Ch. 6 — Les poteaux"},
+  // Poutres / poutrelles
+  {cat:"Poutres & poutrelles", q:"Comment relie-t-on les poteaux pour dessiner les poutres ?", o:["Par des lignes","Par des cercles","Par des hachures","Par des cotations"], c:0, e:"On trace une ligne puis on la copie le long de la file.", r:"Ch. 7 — Les poutres"},
+  {cat:"Poutres & poutrelles", q:"Quelle est la différence principale entre poutre principale et secondaire ?", o:["La principale est plus haute et porte les secondaires","La couleur","Le calque","Le nombre d’axes"], c:0, e:"PP plus haute ; PS s’appuie dessus.", r:"Ch. 7 — Les poutres"},
+  {cat:"Poutres & poutrelles", q:"Quelle commande allonge une ligne jusqu’à en toucher une autre ?", o:["Prolonger (EXTEND)","Décaler","Miroir","Joindre"], c:0, e:"EXTEND étend la ligne jusqu’à la frontière.", r:"Ch. 7 — Les poutres"},
+  {cat:"Poutres & poutrelles", q:"Quelle commande réunit plusieurs segments en une seule entité ?", o:["Joindre","Décomposer","Casser","Décaler"], c:0, e:"JOINDRE assemble les segments compatibles.", r:"Ch. 7 — Les poutres"},
+  {cat:"Poutres & poutrelles", q:"Quel est l’entraxe courant des poutrelles (hourdis) ?", o:["62,5 cm","30 cm","100 cm","15 cm"], c:0, e:"Entraxe usuel selon le type d’hourdis.", r:"Ch. 8 — Les poutrelles"},
+  {cat:"Poutres & poutrelles", q:"Comment copier un élément plusieurs fois avec un espacement constant ?", o:["Commande Réseau (taper R pendant la copie)","Miroir","Étirer","Rotation"], c:0, e:"Le Réseau (ARRAY) répartit régulièrement.", r:"Ch. 8 — Les poutrelles"},
+  {cat:"Poutres & poutrelles", q:"Dans quel sens dessine-t-on les poutrelles ?", o:["Parallèle aux poutres secondaires","Perpendiculaire à tout","En diagonale","Au hasard"], c:0, e:"Trait discontinu, parallèle aux secondaires.", r:"Ch. 8 — Les poutrelles"},
+  // Balcons
+  {cat:"Balcons", q:"De quoi est constitué un balcon ?", o:["Une dalle pleine","Un plancher à corps creux","Un mur","Une poutre seule"], c:0, e:"Le balcon est une dalle pleine, en console le cas échéant.", r:"Ch. 9 — Les balcons"},
+  {cat:"Balcons", q:"Une hachure montre des cercles rouges (contour non fermé). Que faire ?", o:["REGEN / fermer le contour","Changer de couleur","Imprimer","Ignorer"], c:0, e:"Mieux vaut corriger la discontinuité du contour.", r:"Ch. 9 — Les balcons"},
+  {cat:"Balcons", q:"Pourquoi hachurer la dalle d’un balcon ?", o:["Pour la lisibilité (montrer la matière)","Pour la couleur","Pour l’imprimer","Sans raison"], c:0, e:"La hachure montre qu’il y a de la matière.", r:"Ch. 9 — Les balcons"},
+  // Coupes / échelles
+  {cat:"Coupes & échelles", q:"À quoi sert une coupe dans un dessin 2D ?", o:["Montrer l’intérieur d’un élément","Colorer","Imprimer","Coter les angles"], c:0, e:"La coupe révèle les détails intérieurs.", r:"Ch. 10 — Les coupes"},
+  {cat:"Coupes & échelles", q:"Pour passer de l’échelle 1/20 à 1/50, par quel facteur multiplier ?", o:["0,4","2,5","2","5"], c:0, e:"20/50 = 0,4.", r:"Ch. 11 — Les échelles"},
+  {cat:"Coupes & échelles", q:"Pour passer de 1/100 à 1/50 ?", o:["×2","×0,5","×0,2","×5"], c:0, e:"100/50 = 2 (on agrandit).", r:"Ch. 11 — Les échelles"},
+  {cat:"Coupes & échelles", q:"Pour agrandir une coupe dessinée en 1/50 vers 1/20, quel facteur d’échelle ?", o:["2,5","0,4","2","5"], c:0, e:"50 × (1/20) = 2,5.", r:"Ch. 11 — Les échelles"},
+  // Cotations
+  {cat:"Cotations", q:"Dans quel onglet se trouvent les cotations ?", o:["Annoter","Insertion","Vue","Gérer"], c:0, e:"Les outils de cote sont dans « Annoter ».", r:"Ch. 12 — Les cotations"},
+  {cat:"Cotations", q:"Quelle cote est parallèle à l’objet mesuré ?", o:["Alignée","Linéaire","Angulaire","Rayon"], c:0, e:"La cote alignée suit l’inclinaison de l’objet.", r:"Ch. 12 — Les cotations"},
+  {cat:"Cotations", q:"Quel est le paramètre clé de l’onglet « Unités principales » ?", o:["Le facteur d’échelle","La couleur","La police","Les flèches"], c:0, e:"Il multiplie la valeur mesurée selon l’échelle.", r:"Ch. 12 — Les cotations"},
+  {cat:"Cotations", q:"Une poutre réelle de 0,35 m est cotée 14 à l’échelle 1/20. Quel facteur d’échelle ?", o:["40","20","14","2,5"], c:0, e:"0,35 × 40 = 14.", r:"Ch. 12 — Les cotations"},
+  // Ferraillage
+  {cat:"Ferraillage", q:"Une barre coupée transversalement apparaît comme…", o:["un cercle","une ligne","un carré","un point"], c:0, e:"Coupée, la barre se voit en cercle.", r:"Ch. 13 — Représentation"},
+  {cat:"Ferraillage", q:"Une barre qui court dans le plan de la coupe apparaît comme…", o:["une ligne","un cercle","un triangle","une hachure"], c:0, e:"Elle se voit en ligne (avec crochets).", r:"Ch. 13 — Représentation"},
+  {cat:"Ferraillage", q:"Pour un Ø 1,2 cm, quelle valeur de rayon saisir (en m) ?", o:["0,006","0,012","0,12","0,06"], c:0, e:"Rayon = 0,6 cm = 0,006 m.", r:"Ch. 14 — Tracer une barre"},
+  {cat:"Ferraillage", q:"Quel enrobage est utilisé dans l’exemple du livre ?", o:["2,5 cm","1 cm","5 cm","10 cm"], c:0, e:"Enrobage de 2,5 cm de chaque côté.", r:"Ch. 14 — Tracer une barre"},
+  {cat:"Ferraillage", q:"Dalle 150 cm, enrobage 2×2,5 cm, espacement 15 cm. Combien de barres ?", o:["10","9","12","15"], c:0, e:"145 ÷ 15 ≈ 9,66 → 10 barres.", r:"Ch. 15 — Répartition"},
+  {cat:"Ferraillage", q:"Le dernier espacement doit être…", o:["réduit (jamais augmenté)","augmenté","supprimé","doublé"], c:0, e:"Réduire ajoute à la sécurité ; augmenter fausse le calcul.", r:"Ch. 15 — Répartition"},
+  {cat:"Ferraillage", q:"Comment colorer une barre en plein ?", o:["Hachure « Solide »","Texte","Calque rouge","Bloc"], c:0, e:"Motif Solide + couleur, clic dans le cercle.", r:"Ch. 14 — Tracer une barre"},
+  {cat:"Ferraillage", q:"Comment créer rapidement la nappe inférieure ?", o:["Miroir puis copie en Réseau","Décomposer","Purger","Zoom"], c:0, e:"On rabat par Miroir puis on répartit par Réseau.", r:"Ch. 15 — Répartition"},
+  // Béton armé / RPA
+  {cat:"Béton armé & RPA", q:"Espacement maximal des cadres en zone nodale (RPA) ?", o:["10 cm","15 cm","20 cm","30 cm"], c:0, e:"Cadres rapprochés en zone nodale pour le confinement.", r:"Assistant — RPA"},
+  {cat:"Béton armé & RPA", q:"Enrobage minimal courant des armatures ?", o:["3 cm","1 cm","6 cm","0 cm"], c:0, e:"≈ 3 cm en conditions courantes.", r:"Assistant — Béton armé"},
+  {cat:"Béton armé & RPA", q:"Épaisseur minimale d’une dalle pleine (RPA) ?", o:["12 cm","8 cm","5 cm","20 cm"], c:0, e:"Dalle pleine ≥ 12 cm.", r:"Assistant — RPA"},
+  {cat:"Béton armé & RPA", q:"Longueur de recouvrement des aciers longitudinaux ?", o:["40 à 50 × le diamètre","2 × le diamètre","100 cm fixe","10 cm"], c:0, e:"Recouvrement = 40–50 Ø.", r:"Assistant — Poteaux"},
+];
+
+/* ---------- 5. ASSISTANT — base de connaissance ---------- */
+const AI_KB = [
+  {k:["poteau","poteaux","column","recouvrement","attente","cadre","étrier","عمود","أعمدة"],
+   fr:"🔹 **Poteaux** : armatures longitudinales par recouvrement (40–50 × Ø). Cadres : espacement max 15 cm en zone courante, 10 cm en zone nodale (RPA). Enrobage min 3 cm. Poteaux verticaux, aciers bien positionnés.",
+   en:"🔹 **Columns**: longitudinal lap length 40–50×Ø. Ties: max 15 cm ordinary, 10 cm nodal (RPA). Cover ≥ 3 cm.",
+   ar:"🔹 **الأعمدة**: تداخل الحديد الطولي 40–50×القطر. الكانات: 15 سم عادي، 10 سم عقدي (RPA). الغطاء ≥ 3 سم."},
+  {k:["fondation","semelle","radier","pieux","foundation","footing","أساس","قاعدة"],
+   fr:"🔹 **Fondations** : semelles isolées (sous poteau), filantes (sous mur), radier, pieux. Béton de propreté 10 cm. Vérifier la contrainte admissible du sol.",
+   en:"🔹 **Foundations**: isolated/strip footings, raft, piles. 10 cm lean concrete. Check soil bearing capacity.",
+   ar:"🔹 **الأساسات**: قواعد منفصلة/مستمرة، لبشة، خوازيق. خرسانة نظافة 10 سم. تحقّق من إجهاد التربة."},
+  {k:["poutre","beam","poutre principale","poutre secondaire","جسر"],
+   fr:"🔹 **Poutres** : aciers inférieurs (travée) et supérieurs (appuis). Étriers contre l’effort tranchant : max 20 cm courant, 10 cm zone critique (RPA). Enrobage 3 cm.",
+   en:"🔹 **Beams**: bottom (span) & top (supports) bars. Stirrups: 20 cm ordinary, 10 cm critical (RPA).",
+   ar:"🔹 **الجسور**: حديد سفلي وعلوي. كانات: 20 سم عادي، 10 سم حرج (RPA)."},
+  {k:["plancher","dalle","corps creux","hourdis","slab","بلاطة","سقف"],
+   fr:"🔹 **Planchers** : corps creux = poutrelles + hourdis + dalle de compression (≈ 5 cm). Dalle pleine ≥ 12 cm (RPA). Entraxe poutrelles ≈ 62,5 cm.",
+   en:"🔹 **Slabs**: hollow-core = joists + blocks + 5 cm topping. Solid slab ≥ 12 cm. Joist spacing ≈ 62.5 cm.",
+   ar:"🔹 **البلاطات**: مجوفة = أعصاب + طوب + طبقة ضغط 5 سم. مصمتة ≥ 12 سم. تباعد الأعصاب ≈ 62.5 سم."},
+  {k:["rpa","parasismique","seismic","sismique","زلزال","زلازل"],
+   fr:"🔹 **RPA 99/2003** : confinement, continuité des aciers, recouvrements majorés, cadres rapprochés en zones nodales, épaisseurs mini (dalle 12 cm, voile 15 cm).",
+   en:"🔹 **Algerian seismic code (RPA 99/2003)**: confinement, rebar continuity, longer laps, close ties at nodes, min thicknesses (slab 12 cm, wall 15 cm).",
+   ar:"🔹 **RPA 99/2003**: حصر، استمرارية الحديد، تداخلات أكبر، كانات متقاربة، سماكات دنيا (بلاطة 12 سم، جدار 15 سم)."},
+  {k:["ferraillage","armature","barre","enrobage","nappe","تسليح","حديد"],
+   fr:"🔹 **Ferraillage** : barre coupée = cercle, barre dans le plan = ligne. Enrobage typique 2,5–3 cm. Nombre de barres = longueur utile ÷ espacement (arrondi au supérieur) ; réduire le dernier espacement.",
+   en:"🔹 **Reinforcement**: cut bar = circle, in-plane bar = line. Cover 2.5–3 cm. Count = useful length ÷ spacing (round up); shorten the last spacing.",
+   ar:"🔹 **التسليح**: سيخ مقطوع = دائرة، سيخ بالمستوى = خط. الغطاء 2.5–3 سم. العدد = الطول المفيد ÷ التباعد (تقريب لأعلى)."},
+  {k:["echelle","échelle","scale","facteur","مقياس"],
+   fr:"🔹 **Échelles** : passer de 1/A à 1/B = multiplier par A/B. Ex. 1/20→1/50 = 0,4 ; 1/100→1/50 = 2. Le facteur d’échelle de cotation multiplie la valeur mesurée.",
+   en:"🔹 **Scales**: 1/A → 1/B = multiply by A/B. E.g. 1/20→1/50 = 0.4; 1/100→1/50 = 2.",
+   ar:"🔹 **المقاييس**: من 1/A إلى 1/B = الضرب في A/B. مثال 1/20→1/50 = 0.4."},
+  {k:["cotation","cote","dimension","dim","أبعاد","بعد"],
+   fr:"🔹 **Cotations** : DIMLIN (linéaire), DIMALI (alignée), DIMANG (angulaire), DIMRAD (rayon). Créez un style par échelle (DIMSTYLE). Mettez les cotes sur un calque dédié.",
+   en:"🔹 **Dimensions**: DIMLINEAR, DIMALIGNED, DIMANGULAR, DIMRADIUS. One DIMSTYLE per scale. Dedicated layer.",
+   ar:"🔹 **الأبعاد**: DIMLINEAR/ALIGNED/ANGULAR/RADIUS. نمط لكل مقياس. طبقة مخصصة."},
+  {k:["calque","layer","la","طبقة","طبقات"],
+   fr:"🔹 **Calques** : LA ouvre le gestionnaire. Couleur, type de ligne, épaisseur par calque. Réglez les objets sur « DuCalque ». Organisez par type (poteaux, axes, cotes…).",
+   en:"🔹 **Layers**: LA opens the manager. Color/linetype/lineweight per layer. Set objects to « ByLayer ».",
+   ar:"🔹 **الطبقات**: LA يفتح المدير. لون/نوع خط/سمك لكل طبقة. اضبط على ByLayer."},
+  {k:["hachure","hatch","motif","تفقيس"],
+   fr:"🔹 **Hachures** : H remplit une zone fermée (béton, acier, solide). Réglez l’échelle et l’angle. Si cercles rouges → contour non fermé : corrigez puis REGEN.",
+   en:"🔹 **Hatch**: H fills a closed area. Adjust scale/angle. Red circles → open boundary; fix then REGEN.",
+   ar:"🔹 **التفقيس**: H يملأ منطقة مغلقة. اضبط المقياس والزاوية. دوائر حمراء → حدود مفتوحة، صحّح ثم REGEN."},
+  {k:["bloc","block","insert","بلوك"],
+   fr:"🔹 **Blocs** : B (créer), I (insérer), X (décomposer). Double-clic pour éditer la définition. Pratique pour les poteaux et symboles répétitifs.",
+   en:"🔹 **Blocks**: B create, I insert, X explode. Double-click to edit. Great for repeated symbols.",
+   ar:"🔹 **البلوكات**: B إنشاء، I إدراج، X تفكيك. نقر مزدوج للتعديل."},
+  {k:["commande","command","raccourci","shortcut","أمر","اختصار","autocad"],
+   fr:"🔹 **Raccourcis** : L (Ligne), TR (Ajuster), O (Décaler), CO (Copier), MI (Miroir), H (Hachure), LA (Calque), B (Bloc), AR (Réseau). F3 = accrochage, F8 = ortho. Voir l’atelier des commandes.",
+   en:"🔹 **Shortcuts**: L, TR, O, CO, MI, H, LA, B, AR. F3 snap, F8 ortho. See the command workshop.",
+   ar:"🔹 **اختصارات**: L, TR, O, CO, MI, H, LA, B, AR. F3 التقاط، F8 متعامد."},
+];
+const AI_SUGGEST = {
+  fr:["Espacement des cadres ?","Combien de barres pour 150 cm ?","Passer de 1/20 à 1/50 ?","Raccourci pour décaler ?"],
+  en:["Stirrup spacing?","How many bars for 150 cm?","From 1/20 to 1/50?","Offset shortcut?"],
+  ar:["تباعد الكانات؟","كم سيخًا لـ150 سم؟","من 1/20 إلى 1/50؟","اختصار الإزاحة؟"]
+};
+function aiAnswer(question){
+  const q = question.toLowerCase();
+  for(const e of AI_KB){ if(e.k.some(kw=>q.includes(kw.toLowerCase()))) return e[lang]||e.fr; }
+  const fb = {
+    fr:"🧠 **Assistant Dr Matari** : posez une question sur les commandes AutoCAD, les poteaux, poutres, fondations, planchers, le ferraillage, le RPA, les échelles ou les cotations. Soyez précis pour une réponse détaillée.",
+    en:"🧠 **Dr Matari Assistant**: ask about AutoCAD commands, columns, beams, foundations, slabs, reinforcement, seismic code, scales or dimensions. Be specific.",
+    ar:"🧠 **مساعد الدكتور ماطري**: اسأل عن أوامر أوتوكاد، الأعمدة، الجسور، الأساسات، البلاطات، التسليح، RPA، المقاييس أو الأبعاد."
+  };
+  return fb[lang]||fb.fr;
+}
+
+/* ---------- 6. ÉTAT + PERSISTANCE ---------- */
+const store = {
+  data:{}, ok:true,
+  load(){ try{ const d=localStorage.getItem("acms_v2"); this.data=d?JSON.parse(d):{}; }catch(e){ this.ok=false; this.data={}; } },
+  save(){ try{ if(this.ok) localStorage.setItem("acms_v2", JSON.stringify(this.data)); }catch(e){ this.ok=false; } }
+};
+let xp=0, level=1, correctCount=0, answered={}, flashState={};
+let quizPool=[], qi=0, activeCat="__all", quizFilter="__all";
+let flashcards=[], fci=0, aiAsked=0, profileName="";
+
+let QUESTS = [
+  {id:"q10", icon:"📐", reward:120, cond:()=>correctCount>=10},
+  {id:"lvl2", icon:"🏅", reward:150, cond:()=>level>=2},
+  {id:"cats", icon:"🎯", reward:120, cond:()=>distinctCorrectCats()>=5},
+  {id:"flash", icon:"🧠", reward:80, cond:()=>Object.values(flashState).filter(v=>v>0).length>=8},
+  {id:"ai", icon:"🤖", reward:60, cond:()=>aiAsked>=3},
+  {id:"vids", icon:"🎬", reward:60, cond:()=>(store.data.watched||[]).length>=3},
+];
+const QUEST_TXT = {
+  fr:{q10:["10 bonnes réponses","Répondre correctement à 10 questions"],lvl2:["Niveau 2","Atteindre le niveau 2"],cats:["Polyvalent","Réussir une question dans 5 catégories"],flash:["Réviseur","Évaluer 8 flashcards"],ai:["Curieux","Poser 3 questions à l’assistant"],vids:["Spectateur","Ouvrir 3 vidéos du cours"]},
+  en:{q10:["10 correct answers","Answer 10 questions correctly"],lvl2:["Level 2","Reach level 2"],cats:["Versatile","Get one right in 5 categories"],flash:["Reviewer","Rate 8 flashcards"],ai:["Curious","Ask the assistant 3 questions"],vids:["Viewer","Open 3 course videos"]},
+  ar:{q10:["10 إجابات صحيحة","أجب عن 10 أسئلة بشكل صحيح"],lvl2:["المستوى 2","ابلغ المستوى 2"],cats:["متعدد","أجب بشكل صحيح في 5 فئات"],flash:["مراجع","قيّم 8 بطاقات"],ai:["فضولي","اطرح 3 أسئلة على المساعد"],vids:["مشاهد","افتح 3 فيديوهات"]}
+};
+function distinctCorrectCats(){ const s=new Set(); QUIZ.forEach((q,i)=>{ if(answered[i]===q.c) s.add(q.cat); }); return s.size; }
+function rankLabel(){ return level<3?t("apprenti"):(level<6?t("dessinateur"):t("expert")); }
+
+function persist(){
+  Object.assign(store.data,{xp,level,correctCount,answered,flashState,aiAsked,profileName,
+    questsDone:QUESTS.filter(q=>q.done).map(q=>q.id)});
+  store.save();
+}
+function restore(){
+  store.load(); const d=store.data;
+  xp=d.xp||0; level=d.level||1; correctCount=d.correctCount||0; answered=d.answered||{};
+  flashState=d.flashState||{}; aiAsked=d.aiAsked||0; profileName=d.profileName||"";
+  if(d.questsDone) QUESTS.forEach(q=>{ if(d.questsDone.includes(q.id)) q.done=true; });
+  if(profileName) document.getElementById("pName").textContent=profileName;
+}
+
+/* ---------- 7. UI HELPERS ---------- */
+function toast(msg,type="info"){
+  const wrap=document.getElementById("toasts");
+  const el=document.createElement("div"); el.className="toast";
+  const ic=type==="success"?"circle-check":type==="error"?"circle-xmark":type==="warn"?"triangle-exclamation":"circle-info";
+  el.innerHTML=`<i class="fas fa-${ic}"></i> ${msg}`;
+  wrap.appendChild(el); setTimeout(()=>el.remove(),3200);
+}
+function updateUI(){
+  level=Math.floor(xp/1000)+1;
+  document.getElementById("pXP").textContent=xp;
+  document.getElementById("pLevel").textContent=level;
+  document.getElementById("pRank").textContent=rankLabel();
+  document.getElementById("xpFill").style.width=((xp%1000)/10)+"%";
+  document.getElementById("sXP").textContent=xp;
+  document.getElementById("sCorrect").textContent=correctCount;
+  document.getElementById("sQuestions").textContent=QUIZ.length;
+  document.getElementById("quizChip").textContent=QUIZ.length;
+  persist();
+}
+function addXP(n){
+  const before=level; xp+=n; level=Math.floor(xp/1000)+1;
+  if(level>before){ toast(t("levelup").replace("{n}",level),"success"); confetti({particleCount:90,spread:65}); }
+  updateUI();
+}
+
+/* ---------- 8. VIDEOS ---------- */
+function renderVideos(){
+  const g=document.getElementById("videoGrid"); if(!g) return; g.innerHTML="";
+  VIDEOS.forEach((v,i)=>{
+    const card=document.createElement("div"); card.className="video-card";
+    card.innerHTML=`
+      <div class="video-frame">
+        <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${v.id}" title="${v.title}"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-meta">
+        <div class="num">${String(i+1).padStart(2,"0")} · ${v.title}</div>
+        <h4>${v.theme}</h4>
+        <a href="https://youtu.be/${v.id}" target="_blank" rel="noopener" data-vid="${v.id}">
+          <i class="fab fa-youtube"></i> ${t("watch_yt")}</a>
+      </div>`;
+    g.appendChild(card);
+  });
+  document.getElementById("videoChip").textContent=VIDEOS.length;
+  document.getElementById("sVideos").textContent=VIDEOS.length;
+  g.querySelectorAll("a[data-vid]").forEach(a=>a.addEventListener("click",()=>markWatched(a.dataset.vid)));
+}
+function markWatched(id){
+  const w=new Set(store.data.watched||[]); w.add(id); store.data.watched=[...w]; persist(); renderQuests();
+}
+
+/* ---------- 9. COMMANDES ---------- */
+function cmdDetailHtml(c){
+  const [name,sc,cat,desc,ch]=c;
+  const chTxt = ch==="—" ? "—" : `${t("chapter")} ${ch}`;
+  return `<div><span class="code">${name}</span> &nbsp;·&nbsp; ${t("shortcut")}: <span class="code">${sc}</span> &nbsp;·&nbsp; <span class="muted">${cat}</span></div>
+    <p style="margin-top:8px">${desc}</p><div class="ref" style="margin-top:8px;color:var(--cad-light);font-family:var(--mono);font-size:.8rem"><i class="fas fa-book"></i> ${chTxt}</div>`;
+}
+function buildCmdGrid(){
+  const grid=document.getElementById("cmdGrid"); grid.innerHTML="";
+  COMMANDS.forEach(c=>{
+    const [name,sc,cat,desc]=c;
+    const d=document.createElement("div"); d.className="cmd-card";
+    d.innerHTML=`<strong>${name}</strong><span class="sc">${sc}</span><small>${desc.slice(0,58)}${desc.length>58?"…":""}</small>`;
+    d.onclick=()=>{ document.getElementById("cmdDetail").innerHTML=cmdDetailHtml(c); };
+    grid.appendChild(d);
+  });
+  document.getElementById("cmdCount").textContent="("+COMMANDS.length+")";
+}
+function lookupCmd(qstr){
+  const k=qstr.toLowerCase().trim(); if(!k) return;
+  let found=COMMANDS.find(c=>c[0].toLowerCase()===k||c[1].toLowerCase()===k)
+        || COMMANDS.find(c=>c[0].toLowerCase().includes(k)||c[3].toLowerCase().includes(k));
+  document.getElementById("cmdDetail").innerHTML = found?cmdDetailHtml(found):`<i class="fas fa-circle-info"></i> ${t("cmd_notfound")}`;
+}
+
+/* ---------- 10. QUIZ ---------- */
+function buildPool(){
+  let idxs=QUIZ.map((q,i)=>i);
+  if(quizFilter!=="__all") idxs=idxs.filter(i=>QUIZ[i].cat===quizFilter);
+  if(activeCat==="__wrong") idxs=idxs.filter(i=>answered[i]!==undefined && answered[i]!==QUIZ[i].c);
+  quizPool=idxs; qi=0;
+}
+function renderQuizFilters(){
+  const bar=document.getElementById("quizFilters"); if(!bar) return; bar.innerHTML="";
+  const cats=["__all",...Array.from(new Set(QUIZ.map(q=>q.cat)))];
+  cats.forEach(cat=>{
+    const b=document.createElement("button"); b.className="filter-chip"+(quizFilter===cat?" active":"");
+    b.textContent = cat==="__all"?t("all"):cat;
+    b.onclick=()=>{ quizFilter=cat; activeCat="__all"; buildPool(); renderQuizFilters(); loadQuiz(); };
+    bar.appendChild(b);
+  });
+}
+function loadQuiz(){
+  if(!quizPool.length) buildPool();
+  if(!quizPool.length){ document.getElementById("qText").textContent=t("no_wrong"); document.getElementById("qOpts").innerHTML=""; document.getElementById("qExplain").style.display="none"; document.getElementById("qCat").textContent=""; document.getElementById("qIndex").textContent=""; document.getElementById("quizBar").style.width="0%"; return; }
+  const realIdx=quizPool[qi]; const q=QUIZ[realIdx];
+  document.getElementById("qCat").textContent=q.cat;
+  document.getElementById("qIndex").textContent=`${qi+1} / ${quizPool.length}`;
+  document.getElementById("quizBar").style.width=(((qi+1)/quizPool.length)*100)+"%";
+  document.getElementById("qText").textContent=q.q;
+  const opts=document.getElementById("qOpts"); opts.innerHTML="";
+  q.o.forEach((opt,i)=>{
+    const d=document.createElement("div"); d.className="opt"; d.dataset.i=i;
+    d.innerHTML=`<span class="key">${String.fromCharCode(65+i)}</span><span>${opt}</span>`;
+    d.onclick=()=>{ if(d.parentElement.dataset.locked) return; opts.querySelectorAll(".opt").forEach(o=>o.classList.remove("selected")); d.classList.add("selected"); window._sel=i; };
+    opts.appendChild(d);
+  });
+  opts.dataset.locked="";
+  window._sel = (answered[realIdx]!==undefined)?answered[realIdx]:undefined;
+  const ex=document.getElementById("qExplain"); ex.style.display="none";
+  if(answered[realIdx]!==undefined) revealQuiz(realIdx,false);
+}
+function revealQuiz(realIdx,scoreIt){
+  const q=QUIZ[realIdx]; const opts=document.getElementById("qOpts"); opts.dataset.locked="1";
+  opts.querySelectorAll(".opt").forEach(o=>{
+    const i=+o.dataset.i; o.classList.remove("selected");
+    if(i===q.c) o.classList.add("correct");
+    if(i===answered[realIdx] && i!==q.c) o.classList.add("wrong");
+  });
+  const ex=document.getElementById("qExplain");
+  ex.innerHTML=`<strong>${t("explanation")} :</strong> ${q.e}<span class="ref"><i class="fas fa-book"></i> ${q.r}</span>`;
+  ex.style.display="block";
+}
+function submitQuiz(){
+  if(!quizPool.length) return;
+  const realIdx=quizPool[qi]; const q=QUIZ[realIdx];
+  if(answered[realIdx]!==undefined){ toast(t("already"),"info"); revealQuiz(realIdx,false); return; }
+  if(window._sel===undefined){ toast(t("pick_answer"),"warn"); return; }
+  answered[realIdx]=window._sel;
+  if(window._sel===q.c){ correctCount++; addXP(20); toast(t("correct_msg"),"success"); confetti({particleCount:55,spread:50}); }
+  else { addXP(5); toast(t("wrong_msg"),"error"); }
+  revealQuiz(realIdx,true); persist(); renderQuests(); updateUI();
+}
+function nextQ(){ if(!quizPool.length) return; qi=(qi+1)%quizPool.length; loadQuiz(); }
+function prevQ(){ if(!quizPool.length) return; qi=(qi-1+quizPool.length)%quizPool.length; loadQuiz(); }
+function shuffleQuiz(){ buildPool(); for(let i=quizPool.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; [quizPool[i],quizPool[j]]=[quizPool[j],quizPool[i]]; } qi=0; loadQuiz(); toast(t("shuffle"),"info"); }
+function reviewWrong(){ quizFilter="__all"; activeCat="__wrong"; buildPool(); renderQuizFilters(); loadQuiz(); }
+
+/* ---------- 11. FLASHCARDS ---------- */
+function initFlashcards(){
+  // Concepts clés + commandes — distincts du quiz
+  const concepts=[
+    ["Sur quel réglage placer la couleur/le type de ligne d’un objet ?","DuCalque","Pour hériter des propriétés du calque.","Ch. 1"],
+    ["Touche du mode ORTHO","F8","Tracé horizontal/vertical forcé.","Ch. 2"],
+    ["Touche des accrochages aux objets","F3","Active/désactive l’accrochage.","Ch. 5"],
+    ["Commande pour un contour parallèle","DÉCALER (O)","Crée une copie à distance.","Ch. 6"],
+    ["Tracer les axes par symétrie","MIROIR (MI)","Reflète autour d’un axe.","Ch. 6"],
+    ["Réunir des segments","JOINDRE","Une seule entité.","Ch. 7"],
+    ["Entraxe courant des poutrelles","62,5 cm","Selon le hourdis.","Ch. 8"],
+    ["Cercles rouges après hachure","REGEN / fermer le contour","Contour non fermé.","Ch. 9"],
+    ["1/20 → 1/50 : facteur","0,4","20 / 50.","Ch. 11"],
+    ["1/100 → 1/50 : facteur","2","100 / 50.","Ch. 11"],
+    ["Barre coupée vue comme","un cercle","En coupe transversale.","Ch. 13"],
+    ["Rayon d’une barre Ø1,2 cm (m)","0,006","0,6 cm.","Ch. 14"],
+    ["Enrobage de l’exemple","2,5 cm","De chaque côté.","Ch. 14"],
+    ["Dalle 150, e=15, enrobage 2×2,5 → barres","10","145 ÷ 15 ≈ 9,66.","Ch. 15"],
+    ["Colorer une barre","Hachure « Solide »","Motif solide + couleur.","Ch. 14"],
+    ["Cadres en zone nodale (RPA)","10 cm max","Confinement.","RPA"],
+    ["Enrobage minimal courant","3 cm","Conditions courantes.","Béton armé"],
+    ["Dalle pleine minimale (RPA)","12 cm","Épaisseur.","RPA"],
+  ];
+  flashcards=concepts.map((c,i)=>({id:"c"+i,q:c[0],a:c[1],e:c[2],r:c[3]}));
+}
+function showFlash(){
+  if(!flashcards.length) initFlashcards();
+  const c=flashcards[fci];
+  document.getElementById("flashQ").textContent=c.q;
+  document.getElementById("flashA").textContent=c.a;
+  document.getElementById("flashE").textContent=c.e;
+  document.getElementById("flashR").textContent=c.r;
+  document.getElementById("flash").classList.remove("flipped");
+  document.getElementById("flashCount").textContent=`${fci+1} / ${flashcards.length}`;
+}
+function flipCard(){ document.getElementById("flash").classList.toggle("flipped"); }
+function nextFlash(){ fci=(fci+1)%flashcards.length; showFlash(); }
+function rateCard(){ const c=flashcards[fci]; flashState[c.id]=(flashState[c.id]||0)+1; addXP(10); toast(t("rated"),"success"); persist(); renderQuests(); nextFlash(); }
+
+/* ---------- 12. QUÊTES ---------- */
+function renderQuests(){
+  const grid=document.getElementById("questsGrid"); if(!grid) return; grid.innerHTML="";
+  let done=0;
+  QUESTS.forEach(qu=>{
+    if(qu.cond() && !qu.done){ qu.done=true; const nm=QUEST_TXT[lang][qu.id][0]; toast(t("quest_done").replace("{n}",nm),"success"); addXP(qu.reward); persist(); }
+    if(qu.done) done++;
+    const txt=QUEST_TXT[lang][qu.id];
+    const el=document.createElement("div"); el.className="quest"+(qu.done?" done":"");
+    el.innerHTML=`<h3>${qu.icon} ${txt[0]}</h3><p class="muted">${txt[1]}</p>
+      <div class="state" style="color:${qu.done?'var(--ok)':'var(--warn)'}">${qu.done?'✔ '+t("completed"):'⏳ +'+qu.reward+' XP'}</div>`;
+    grid.appendChild(el);
+  });
+  document.getElementById("questsDone").textContent=done;
+  document.getElementById("questsTotal").textContent=QUESTS.length;
+}
+
+/* ---------- 13. ASSISTANT ---------- */
+function buildAiSuggest(){
+  const wrap=document.getElementById("aiSuggest"); if(!wrap) return; wrap.innerHTML="";
+  (AI_SUGGEST[lang]||AI_SUGGEST.fr).forEach(s=>{
+    const b=document.createElement("button"); b.textContent=s;
+    b.onclick=()=>{ document.getElementById("aiQ").value=s; askAI(); };
+    wrap.appendChild(b);
+  });
+}
+function askAI(){
+  const q=document.getElementById("aiQ").value.trim();
+  if(!q){ toast(t("pick_answer"),"warn"); return; }
+  const box=document.getElementById("aiResp"); box.style.display="block";
+  box.innerHTML=`<span class="spinner"></span> ${t("thinking")}`;
+  setTimeout(()=>{
+    aiAsked++; persist(); renderQuests();
+    box.innerHTML=`<i class="fas fa-microchip"></i> ${aiAnswer(q).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")}`;
+    addXP(5);
+  },120);
+}
+
+/* ---------- 14. NAVIGATION ---------- */
+function nav(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.page===id));
+  if(id==="quiz") loadQuiz();
+  if(id==="flashcards") showFlash();
+  if(id==="quests") renderQuests();
+  closeSidebar();
+}
+function openModal(){ document.getElementById("profileModal").style.display="flex"; document.getElementById("modalName").value=profileName||document.getElementById("pName").textContent; }
+function closeModal(){ document.getElementById("profileModal").style.display="none"; }
+function openSidebar(){ document.getElementById("sidebar").classList.add("open"); document.getElementById("scrim").classList.add("show"); }
+function closeSidebar(){ document.getElementById("sidebar").classList.remove("open"); document.getElementById("scrim").classList.remove("show"); }
+
+/* ---------- 15. INIT ---------- */
+function setLang(l){ lang=l; store.data.lang=l; persist(); applyI18n(); updateUI(); }
+function init(){
+  restore();
+  lang=store.data.lang||"fr"; document.getElementById("langSelect").value=lang;
+  buildCmdGrid(); initFlashcards();
+  applyI18n(); updateUI(); buildPool(); loadQuiz(); renderQuests(); showFlash();
+
+  document.querySelectorAll(".nav-item").forEach(n=>n.addEventListener("click",()=>nav(n.dataset.page)));
+  document.getElementById("langSelect").addEventListener("change",e=>setLang(e.target.value));
+  document.getElementById("menuBtn").addEventListener("click",openSidebar);
+  document.getElementById("scrim").addEventListener("click",closeSidebar);
+  document.getElementById("editBtn").addEventListener("click",openModal);
+  document.getElementById("saveName").addEventListener("click",()=>{ const v=document.getElementById("modalName").value.trim(); if(v){ profileName=v; document.getElementById("pName").textContent=v; persist(); } closeModal(); });
+  document.getElementById("cmdBtn").addEventListener("click",()=>lookupCmd(document.getElementById("cmdInput").value));
+  document.getElementById("cmdInput").addEventListener("keydown",e=>{ if(e.key==="Enter") lookupCmd(e.target.value); });
+  document.getElementById("submitQ").addEventListener("click",submitQuiz);
+  document.getElementById("nextQ").addEventListener("click",nextQ);
+  document.getElementById("prevQ").addEventListener("click",prevQ);
+  document.getElementById("shuffleBtn").addEventListener("click",shuffleQuiz);
+  document.getElementById("wrongBtn").addEventListener("click",reviewWrong);
+  document.getElementById("aiBtn").addEventListener("click",askAI);
+  document.getElementById("dzBadge").addEventListener("click",()=>Swal.fire("Dr Matari Zakaria",t("book_desc"),"info"));
+  document.getElementById("fab").addEventListener("click",()=>toast(t("tip"),"success"));
+  if(!store.ok) toast("Sauvegarde locale indisponible (mode privé).","warn");
+}
+document.addEventListener("DOMContentLoaded",init);
+
+</script>
+</body>
+</html>

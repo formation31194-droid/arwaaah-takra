@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>أرواح تقرا · ARWAH TAKRA — AutoCAD & Béton armé · Matari Zakaria</title>
+<meta name="description" content="La plateforme vidéo de Matari Zakaria : cours AutoCAD et béton armé, sujets d'examen et application compagnon à télécharger. Apprends le dessin technique, pas à pas." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A1320'/%3E%3Cg stroke='%23E94E1F' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='7' fill='none'/%3E%3Cline x1='16' y1='2' x2='16' y2='30'/%3E%3Cline x1='2' y1='16' x2='30' y2='16'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A1320; --bg2:#0E1A2B; --panel:#122236; --card:#152740; --card2:#1A3050;
+  --line:#243B58; --line-soft:#1c3149;
+  --blue:#5AA9E6; --orange:#E94E1F; --orange-l:#FF6A3D; --orange-d:#C13D15;
+  --gold:#F7B733; --ink:#EAF0F8; --dim:#9DB1CB; --faint:#6E83A0; --ok:#22C55E;
+  --display:'Sora',sans-serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace; --ar:'IBM Plex Sans Arabic',sans-serif;
+  --topbar:62px; --radius:16px; --radius-sm:11px;
+  --shadow:0 22px 48px -22px rgba(0,0,0,.75);
+  --maxw:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body); color:var(--ink); background:var(--bg); min-height:100vh; overflow-x:hidden;
+  line-height:1.55; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(1100px 560px at 82% -8%, rgba(233,78,31,.12), transparent 62%),
+    radial-gradient(900px 520px at 8% 8%, rgba(90,169,230,.08), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, #060c15 100%);
+  background-attachment:fixed;
+}
+/* blueprint grid texture */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.55;
+  background-image:linear-gradient(rgba(90,150,210,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(90,150,210,.05) 1px,transparent 1px);
+  background-size:34px 34px;
+}
+h1,h2,h3,h4{font-family:var(--display); letter-spacing:-.015em; line-height:1.12}
+a{color:inherit; text-decoration:none}
+img{display:block; max-width:100%}
+::selection{background:var(--orange); color:#fff}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 22px; position:relative; z-index:1}
+.eyebrow{font-family:var(--mono); font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; color:var(--blue)}
+.muted{color:var(--dim)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex; align-items:center; gap:9px; font-family:var(--display); font-weight:700; font-size:.92rem;
+  padding:12px 20px; border-radius:12px; border:1px solid transparent; cursor:pointer; transition:.18s ease;
+  background:transparent; color:var(--ink); white-space:nowrap}
+.btn svg{width:18px; height:18px; flex:none}
+.btn--primary{background:linear-gradient(180deg,var(--orange-l),var(--orange)); color:#fff; box-shadow:0 12px 26px -12px rgba(233,78,31,.8)}
+.btn--primary:hover{transform:translateY(-2px); box-shadow:0 18px 34px -12px rgba(233,78,31,.9)}
+.btn--ghost{border-color:var(--line); color:var(--ink); background:rgba(90,169,230,.05)}
+.btn--ghost:hover{border-color:var(--blue); color:#fff; background:rgba(90,169,230,.12)}
+.btn--yt{background:#ff0000; color:#fff}
+.btn--yt:hover{transform:translateY(-2px); background:#e60000}
+.btn--sm{padding:8px 13px; font-size:.8rem; border-radius:9px}
+
+/* ---------- topbar ---------- */
+.topbar{position:fixed; inset:0 0 auto 0; height:var(--topbar); z-index:60;
+  display:flex; align-items:center; backdrop-filter:saturate(140%) blur(10px);
+  background:rgba(9,17,29,.78); border-bottom:1px solid var(--line-soft)}
+.topbar .wrap{display:flex; align-items:center; gap:18px; width:100%}
+.brand{display:flex; align-items:center; gap:11px}
+.brand .mark{width:34px; height:34px; flex:none}
+.brand .names{display:flex; flex-direction:column; line-height:1}
+.brand .ar{font-family:var(--ar); font-weight:800; font-size:1.18rem; color:#fff}
+.brand .lat{font-family:var(--mono); font-size:.62rem; letter-spacing:.34em; color:var(--orange-l); margin-top:3px}
+.nav{display:flex; gap:6px; margin-inline-start:auto}
+.nav a{font-family:var(--display); font-weight:600; font-size:.86rem; color:var(--dim); padding:8px 12px; border-radius:9px; transition:.16s}
+.nav a:hover{color:#fff; background:rgba(90,169,230,.10)}
+.topbar .btn--yt{margin-inline-start:6px}
+.burger{display:none; margin-inline-start:auto; background:none; border:1px solid var(--line); color:var(--ink); width:42px; height:38px; border-radius:10px; cursor:pointer; font-size:1.1rem}
+
+/* ---------- hero / drawing sheet ---------- */
+.hero{padding:calc(var(--topbar) + 30px) 0 26px}
+.sheet{position:relative; border:1px solid var(--line); border-radius:var(--radius); padding:46px 40px 0;
+  background:
+    linear-gradient(rgba(90,150,210,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(90,150,210,.045) 1px,transparent 1px),
+    linear-gradient(180deg, rgba(20,38,62,.55), rgba(12,22,38,.55));
+  background-size:30px 30px,30px 30px,100% 100%;
+  overflow:hidden; box-shadow:var(--shadow)}
+.sheet::after{content:""; position:absolute; inset:9px; border:1px solid var(--line-soft); border-radius:11px; pointer-events:none}
+/* registration crosshairs */
+.tick{position:absolute; width:18px; height:18px; z-index:2; pointer-events:none}
+.tick::before,.tick::after{content:""; position:absolute; background:var(--blue); opacity:.8}
+.tick::before{left:50%; top:0; width:1.5px; height:100%; transform:translateX(-50%)}
+.tick::after{top:50%; left:0; height:1.5px; width:100%; transform:translateY(-50%)}
+.tick.tl{left:14px; top:14px}.tick.tr{right:14px; top:14px}.tick.bl{left:14px; bottom:14px}.tick.br{right:14px; bottom:14px}
+
+.hero-grid{position:relative; z-index:3; display:grid; grid-template-columns:1.15fr .85fr; gap:38px; align-items:center}
+.hero-copy .eyebrow{display:inline-flex; align-items:center; gap:8px}
+.hero-copy .eyebrow::before{content:""; width:22px; height:1px; background:var(--blue)}
+.logo-ar{font-family:var(--ar); font-weight:800; font-size:clamp(3.2rem,9vw,5.6rem); color:#fff; line-height:.95; margin:14px 0 2px;
+  text-shadow:0 2px 0 rgba(233,78,31,.25)}
+.logo-lat{font-family:var(--display); font-weight:800; font-size:clamp(1rem,2.4vw,1.5rem); letter-spacing:.42em; color:var(--orange-l); margin-bottom:16px}
+.hero-copy p.lead{font-size:1.08rem; color:var(--ink); max-width:42ch; margin-bottom:8px}
+.hero-copy p.sub{color:var(--dim); max-width:46ch; margin-bottom:24px; font-size:.96rem}
+.hero-cta{display:flex; gap:12px; flex-wrap:wrap}
+
+/* featured video sheet */
+.feat{position:relative}
+.feat .label{font-family:var(--mono); font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--blue); margin-bottom:9px; display:flex; align-items:center; gap:8px}
+.feat .label .dot{width:7px; height:7px; border-radius:50%; background:var(--orange); box-shadow:0 0 0 4px rgba(233,78,31,.18)}
+.feat-card{position:relative; border:1px solid var(--line); border-radius:13px; overflow:hidden; cursor:pointer; background:#000; aspect-ratio:16/9}
+.feat-card img{width:100%; height:100%; object-fit:cover; opacity:.92; transition:.3s}
+.feat-card:hover img{opacity:1; transform:scale(1.03)}
+.feat-card .ttl{position:absolute; left:0; right:0; bottom:0; padding:30px 16px 14px; font-family:var(--display); font-weight:700; font-size:1rem; color:#fff;
+  background:linear-gradient(transparent, rgba(6,12,21,.92))}
+
+/* play crosshair */
+.play{position:absolute; inset:0; display:grid; place-items:center; z-index:2}
+.play span{position:relative; width:64px; height:64px; border-radius:50%; display:grid; place-items:center;
+  background:rgba(233,78,31,.92); box-shadow:0 10px 30px -8px rgba(233,78,31,.9); transition:.2s}
+.play span::before{content:""; position:absolute; width:118%; height:1.5px; background:rgba(255,255,255,.55)}
+.play span::after{content:""; position:absolute; height:118%; width:1.5px; background:rgba(255,255,255,.55)}
+.play svg{width:24px; height:24px; fill:#fff; margin-left:3px; position:relative; z-index:1}
+.feat-card:hover .play span,.vcard:hover .play span{transform:scale(1.08); background:var(--orange)}
+
+/* cartouche / title block */
+.cartouche{position:relative; z-index:3; margin:30px -40px 0; border-top:1px solid var(--line);
+  display:grid; grid-template-columns:repeat(4,1fr); }
+.cartouche .cell{padding:16px 22px; border-inline-end:1px solid var(--line-soft)}
+.cartouche .cell:last-child{border-inline-end:none}
+.cartouche .k{font-family:var(--mono); font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--faint)}
+.cartouche .v{font-family:var(--display); font-weight:800; font-size:1.5rem; color:#fff; margin-top:3px; line-height:1}
+.cartouche .v small{font-size:.7rem; color:var(--dim); font-weight:600; letter-spacing:.02em}
+
+/* ---------- sections ---------- */
+.section{padding:58px 0}
+.section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:26px; flex-wrap:wrap}
+.section-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.section-head .eyebrow{display:block; margin-bottom:10px}
+.section-head p{color:var(--dim); max-width:54ch; margin-top:8px}
+
+/* filter / toolbar */
+.toolbar{display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:22px;
+  background:rgba(18,34,54,.6); border:1px solid var(--line-soft); border-radius:14px; padding:12px 14px;
+  position:sticky; top:calc(var(--topbar) + 8px); z-index:30; backdrop-filter:blur(8px)}
+.search{flex:1 1 240px; display:flex; align-items:center; gap:9px; background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:9px 13px}
+.search svg{width:17px; height:17px; fill:var(--faint); flex:none}
+.search input{flex:1; background:none; border:none; outline:none; color:var(--ink); font-family:var(--body); font-size:.95rem}
+.search input::placeholder{color:var(--faint)}
+.chips{display:flex; gap:7px; flex-wrap:wrap}
+.chip{font-family:var(--display); font-weight:600; font-size:.8rem; color:var(--dim); border:1px solid var(--line);
+  background:rgba(90,169,230,.04); padding:7px 13px; border-radius:20px; cursor:pointer; transition:.16s; white-space:nowrap}
+.chip:hover{color:#fff; border-color:var(--blue)}
+.chip.active{background:linear-gradient(180deg,var(--orange-l),var(--orange)); color:#fff; border-color:transparent}
+.chip .n{font-family:var(--mono); opacity:.8; margin-inline-start:5px; font-size:.74rem}
+.count{font-family:var(--mono); font-size:.78rem; color:var(--faint); margin-inline-start:auto; white-space:nowrap}
+.count b{color:var(--ink)}
+
+/* ---------- video grid ---------- */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px}
+.vcard{position:relative; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--card);
+  cursor:pointer; transition:.2s; display:flex; flex-direction:column}
+.vcard:hover{transform:translateY(-4px); border-color:rgba(90,169,230,.55); box-shadow:var(--shadow)}
+.vcard .thumb{position:relative; aspect-ratio:16/9; background:#0b1622; overflow:hidden}
+.vcard .thumb img{width:100%; height:100%; object-fit:cover; transition:.3s}
+.vcard:hover .thumb img{transform:scale(1.05)}
+.vcard .corner{position:absolute; width:11px; height:11px; z-index:2; opacity:.7}
+.vcard .corner::before,.vcard .corner::after{content:""; position:absolute; background:var(--blue)}
+.vcard .corner::before{width:100%; height:1.5px} .vcard .corner::after{height:100%; width:1.5px}
+.vcard .corner.tl{left:8px; top:8px}.vcard .corner.br{right:8px; bottom:8px}
+.vcard .corner.br::before{right:0; bottom:0}.vcard .corner.br::after{right:0; bottom:0}
+.vcard .idx{position:absolute; top:9px; left:9px; z-index:3; font-family:var(--mono); font-weight:600; font-size:.66rem;
+  background:rgba(6,12,21,.82); border:1px solid var(--line); color:var(--blue); padding:3px 8px; border-radius:7px; letter-spacing:.05em}
+.vcard .watched-badge{position:absolute; top:9px; right:9px; z-index:3; width:24px; height:24px; border-radius:50%;
+  background:rgba(34,197,94,.92); display:none; place-items:center}
+.vcard.is-watched .watched-badge{display:grid}
+.vcard .watched-badge svg{width:13px; height:13px; fill:#fff}
+.vcard .body{padding:13px 14px 14px; display:flex; flex-direction:column; gap:9px; flex:1}
+.vcard .tag{align-self:flex-start; font-family:var(--mono); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--gold); border:1px solid rgba(247,183,51,.3); background:rgba(247,183,51,.07); padding:3px 8px; border-radius:6px}
+.vcard h3{font-size:.98rem; font-weight:600; font-family:var(--body); color:var(--ink); line-height:1.32;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.6em}
+.vcard .row{display:flex; align-items:center; gap:8px; margin-top:auto; padding-top:4px}
+.vcard .row .mark-btn{margin-inline-start:auto; background:none; border:1px solid var(--line); color:var(--dim); border-radius:8px;
+  width:34px; height:32px; display:grid; place-items:center; cursor:pointer; transition:.16s}
+.vcard .row .mark-btn:hover{border-color:var(--ok); color:var(--ok)}
+.vcard.is-watched .row .mark-btn{color:var(--ok); border-color:var(--ok); background:rgba(34,197,94,.08)}
+.vcard .row .open{font-family:var(--display); font-weight:700; font-size:.82rem; color:var(--orange-l); display:inline-flex; align-items:center; gap:6px}
+.vcard .row .open svg{width:15px; height:15px; fill:currentColor}
+.empty{grid-column:1/-1; text-align:center; padding:50px 20px; color:var(--dim); border:1px dashed var(--line); border-radius:14px}
+
+/* ---------- exams ---------- */
+.toolbar--static{position:static}
+.exam-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:18px}
+.exam{position:relative; border:1px solid var(--line); border-radius:14px; background:var(--card); overflow:hidden; display:flex; flex-direction:column; transition:.2s}
+.exam:hover{border-color:rgba(90,169,230,.55); transform:translateY(-4px); box-shadow:var(--shadow)}
+.exam .media{position:relative; aspect-ratio:16/10; overflow:hidden; background:#0b1622; cursor:pointer}
+.exam .media img{width:100%; height:100%; object-fit:cover; object-position:top; transition:.3s}
+.exam:hover .media img{transform:scale(1.04)}
+.exam .doc-cover{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; padding:0 12px;
+  background:
+    linear-gradient(rgba(90,150,210,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(90,150,210,.06) 1px,transparent 1px),
+    linear-gradient(135deg, rgba(18,34,54,.7), rgba(10,19,32,.7));
+  background-size:24px 24px,24px 24px,100% 100%}
+.exam .doc-cover .mod-big{font-family:var(--mono); font-weight:600; font-size:clamp(1.4rem,5vw,2.1rem); letter-spacing:.04em; color:var(--blue); line-height:1.05; overflow:hidden}
+.exam .doc-cover.rdm .mod-big{color:var(--orange-l)} .exam .doc-cover.dds .mod-big{color:var(--gold)}
+.exam .doc-cover .mod-sub{font-family:var(--mono); font-size:.64rem; letter-spacing:.16em; text-transform:uppercase; color:var(--dim)}
+.exam .corner{position:absolute; width:11px; height:11px; z-index:2; opacity:.7}
+.exam .corner::before,.exam .corner::after{content:""; position:absolute; background:var(--blue)}
+.exam .corner::before{width:100%; height:1.5px} .exam .corner::after{height:100%; width:1.5px}
+.exam .corner.tl{left:8px; top:8px}.exam .corner.br{right:8px; bottom:8px}
+.exam .corner.br::before{right:0; bottom:0}.exam .corner.br::after{right:0; bottom:0}
+.exam .ext{position:absolute; bottom:9px; right:9px; z-index:3; font-family:var(--mono); font-size:.6rem; letter-spacing:.06em; background:rgba(6,12,21,.82); border:1px solid var(--line); color:var(--dim); padding:3px 7px; border-radius:6px}
+.exam .badges{position:absolute; top:9px; left:9px; z-index:3; display:flex; gap:6px}
+.badge{font-family:var(--mono); font-size:.6rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:6px; border:1px solid}
+.badge.examen{color:var(--orange-l); background:rgba(233,78,31,.16); border-color:rgba(233,78,31,.45)}
+.badge.doctorat{color:#1a1206; background:var(--gold); border-color:var(--gold)}
+.badge.td{color:var(--blue); background:rgba(90,169,230,.16); border-color:rgba(90,169,230,.45)}
+.badge.magister{color:#1a0f2e; background:#C4A7F5; border-color:#C4A7F5}
+.exam .doc-cover.mat .mod-big{color:#34D399}
+.exam .corrige{position:absolute; top:9px; right:9px; z-index:3; font-family:var(--mono); font-weight:600; font-size:.58rem; letter-spacing:.04em; color:#06270f; background:var(--ok); padding:3px 8px; border-radius:6px; display:flex; align-items:center; gap:4px}
+.exam .body{padding:13px 14px 15px; display:flex; flex-direction:column; gap:8px; flex:1}
+.exam .tag{align-self:flex-start; font-family:var(--mono); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); border:1px solid rgba(90,169,230,.3); background:rgba(90,169,230,.07); padding:3px 8px; border-radius:6px}
+.exam h3{font-size:.98rem; font-weight:600; font-family:var(--body); line-height:1.3; color:var(--ink)}
+.exam .desc{font-size:.85rem; color:var(--dim); line-height:1.42; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.exam .meta{font-family:var(--mono); font-size:.72rem; color:var(--faint); display:flex; gap:12px; flex-wrap:wrap; margin-top:auto; padding-top:4px}
+.exam .meta span{display:inline-flex; align-items:center; gap:5px}
+.exam .act{margin-top:9px}
+.exam .soon{font-family:var(--mono); font-size:.74rem; color:var(--faint); border:1px dashed var(--line); border-radius:9px; padding:9px 11px; text-align:center}
+
+/* ---------- book / sale ---------- */
+.book{position:relative; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+  background:linear-gradient(135deg, rgba(247,183,51,.10), rgba(12,22,38,.75) 55%)}
+.book::before{content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
+  background-image:linear-gradient(rgba(90,150,210,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(90,150,210,.05) 1px,transparent 1px); background-size:30px 30px}
+.book-grid{position:relative; display:grid; grid-template-columns:240px 1fr; gap:36px; padding:36px; align-items:center}
+.book-cover{position:relative; aspect-ratio:3/4; border-radius:12px; overflow:hidden; border:1px solid var(--line); box-shadow:0 22px 44px -18px rgba(0,0,0,.75); background:#0b1622}
+.book-cover img{width:100%; height:100%; object-fit:cover}
+.book-cover .ph{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; padding:20px;
+  background:linear-gradient(160deg, var(--card2,#152740), var(--card)); border-left:5px solid var(--orange)}
+.book-cover .ph .ph-tag{font-family:var(--mono); font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold)}
+.book-cover .ph .ph-ar{font-family:var(--ar); font-weight:800; font-size:1.7rem; color:#fff; line-height:1}
+.book-cover .ph .ph-t{font-family:var(--display); font-weight:700; font-size:.9rem; color:var(--ink); line-height:1.3}
+.book-info .eyebrow{display:block; margin-bottom:10px}
+.book-info h2{font-size:clamp(1.5rem,3vw,2.1rem); margin-bottom:6px; line-height:1.15}
+.book-author{color:var(--gold); font-family:var(--mono); font-size:.82rem; margin-bottom:14px}
+.book-desc{color:var(--dim); max-width:54ch; margin-bottom:14px; line-height:1.55}
+.book-price{font-family:var(--display); font-weight:800; font-size:1.55rem; color:#fff; margin-bottom:16px}
+.book-price:empty{display:none}
+.book-cta{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+.book-cta:empty{display:none}
+.order{border:1px solid var(--line); border-radius:13px; background:rgba(10,19,32,.55); padding:16px; max-width:520px}
+.order .ot{font-family:var(--mono); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); margin-bottom:12px}
+.order .of-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px}
+.order input{width:100%; background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:10px 12px; color:var(--ink); font-family:var(--body); font-size:.9rem; outline:none}
+.order input:focus{border-color:var(--blue)}
+.btn--wa{background:#25D366; color:#06351c; font-weight:700}
+.btn--wa:hover{transform:translateY(-2px); background:#22c35d}
+@media (max-width:720px){ .book-grid{grid-template-columns:1fr; padding:24px; gap:24px} .book-cover{max-width:190px; margin:0 auto} .order .of-grid{grid-template-columns:1fr} }
+
+/* ---------- app download ---------- */
+.app{position:relative; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  background:linear-gradient(135deg, rgba(233,78,31,.10), rgba(12,22,38,.7) 55%); box-shadow:var(--shadow)}
+.app::before{content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
+  background-image:linear-gradient(rgba(90,150,210,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(90,150,210,.05) 1px,transparent 1px); background-size:30px 30px}
+.app-grid{position:relative; display:grid; grid-template-columns:1.1fr .9fr; gap:34px; padding:38px}
+.app-copy .eyebrow{display:block; margin-bottom:12px}
+.app-copy h2{font-size:clamp(1.6rem,3.2vw,2.3rem); margin-bottom:12px}
+.app-copy p{color:var(--dim); max-width:48ch; margin-bottom:18px}
+.feat-list{display:grid; grid-template-columns:1fr 1fr; gap:9px 16px; margin-bottom:24px}
+.feat-list li{list-style:none; display:flex; align-items:center; gap:9px; font-size:.9rem; color:var(--ink)}
+.feat-list li svg{width:16px; height:16px; fill:var(--orange-l); flex:none}
+.app-cta{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.steps{position:relative; border:1px solid var(--line); border-radius:13px; background:rgba(10,19,32,.55); padding:22px}
+.steps .tt{font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); margin-bottom:16px}
+.step{display:flex; gap:13px; padding:11px 0; border-bottom:1px dashed var(--line-soft)}
+.step:last-child{border-bottom:none}
+.step .num{width:30px; height:30px; flex:none; border-radius:9px; background:rgba(233,78,31,.14); border:1px solid rgba(233,78,31,.34);
+  display:grid; place-items:center; font-family:var(--mono); font-weight:600; color:var(--orange-l); font-size:.86rem}
+.step .tx b{display:block; font-family:var(--display); font-size:.92rem; color:#fff}
+.step .tx span{font-size:.85rem; color:var(--dim)}
+
+/* ---------- modal player ---------- */
+.modal{position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:20px;
+  background:rgba(5,10,18,.86); backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.modal-box{width:min(960px,100%); background:var(--panel); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); position:relative}
+.modal-box .frame{position:relative; aspect-ratio:16/9; background:#000}
+.modal-box iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.modal-foot{display:flex; align-items:center; gap:12px; padding:15px 18px; flex-wrap:wrap}
+.modal-foot h3{font-size:1.02rem; font-weight:600; font-family:var(--body); flex:1 1 200px; min-width:0}
+.modal-foot .nav-btn{background:none; border:1px solid var(--line); color:var(--ink); border-radius:9px; width:40px; height:38px; display:grid; place-items:center; cursor:pointer; transition:.16s}
+.modal-foot .nav-btn:hover{border-color:var(--blue); color:#fff}
+.modal-foot .nav-btn:disabled{opacity:.35; cursor:not-allowed}
+.modal-close{position:absolute; top:11px; right:11px; z-index:5; width:38px; height:38px; border-radius:10px; border:1px solid var(--line);
+  background:rgba(6,12,21,.7); color:#fff; cursor:pointer; font-size:1.2rem; display:grid; place-items:center; transition:.16s}
+.modal-close:hover{background:var(--orange); border-color:var(--orange)}
+
+/* ---------- manage panel ---------- */
+.fab{position:fixed; right:20px; bottom:20px; z-index:55; display:inline-flex; align-items:center; gap:9px;
+  background:var(--panel); border:1px solid var(--line); color:var(--ink); padding:12px 17px; border-radius:30px; cursor:pointer;
+  font-family:var(--display); font-weight:700; font-size:.86rem; box-shadow:var(--shadow); transition:.18s}
+.fab:hover{border-color:var(--orange); transform:translateY(-2px)}
+.fab svg{width:18px; height:18px; fill:var(--orange-l)}
+.drawer{position:fixed; inset:0; z-index:110; display:none; justify-content:flex-end; background:rgba(5,10,18,.7); backdrop-filter:blur(4px)}
+.drawer.open{display:flex}
+.drawer-box{width:min(480px,100%); height:100%; background:var(--bg2); border-inline-start:1px solid var(--line); overflow-y:auto; padding:22px}
+.drawer-box .dh{display:flex; align-items:center; gap:10px; margin-bottom:6px}
+.drawer-box .dh h3{font-size:1.2rem}
+.drawer-box .dh button{margin-inline-start:auto; background:none; border:1px solid var(--line); color:var(--ink); width:36px; height:34px; border-radius:9px; cursor:pointer; font-size:1.1rem}
+.note{font-size:.82rem; color:var(--dim); background:rgba(90,169,230,.07); border:1px solid var(--line-soft); border-radius:11px; padding:12px 14px; margin:14px 0}
+.note b{color:var(--blue)}
+.tabs{display:flex; gap:6px; margin:14px 0}
+.tabs button{flex:1; font-family:var(--display); font-weight:600; font-size:.85rem; color:var(--dim); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:9px; cursor:pointer; transition:.16s}
+.tabs button.active{background:var(--orange); border-color:var(--orange); color:#fff}
+.field{margin-bottom:11px}
+.field label{display:block; font-family:var(--mono); font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin-bottom:5px}
+.field input,.field select{width:100%; background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:10px 12px; color:var(--ink); font-family:var(--body); font-size:.9rem; outline:none}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.list-item{display:flex; align-items:center; gap:10px; padding:9px 11px; border:1px solid var(--line-soft); border-radius:10px; margin-bottom:7px; background:var(--card)}
+.list-item img{width:54px; height:32px; object-fit:cover; border-radius:5px; flex:none; background:#000}
+.list-item .li-tx{flex:1; min-width:0}
+.list-item .li-tx b{display:block; font-size:.82rem; font-weight:600; font-family:var(--body); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.list-item .li-tx span{font-family:var(--mono); font-size:.66rem; color:var(--faint)}
+.list-item .del{background:none; border:1px solid var(--line); color:var(--err,#ef4444); width:30px; height:30px; border-radius:8px; cursor:pointer; flex:none}
+.list-item .del:hover{background:rgba(239,68,68,.12); border-color:#ef4444}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line-soft); margin-top:40px; padding:34px 0 50px}
+.footer .wrap{display:flex; align-items:center; gap:18px; flex-wrap:wrap}
+.footer .ft-brand{display:flex; align-items:center; gap:11px}
+.footer .ar{font-family:var(--ar); font-weight:800; font-size:1.2rem}
+.footer p{color:var(--faint); font-size:.84rem}
+.footer .ft-links{margin-inline-start:auto; display:flex; gap:14px; flex-wrap:wrap}
+.footer .ft-links a{color:var(--dim); font-size:.86rem; transition:.16s}
+.footer .ft-links a:hover{color:var(--orange-l)}
+
+/* ---------- toast ---------- */
+.toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); z-index:200;
+  background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:12px 18px; color:var(--ink); font-size:.9rem;
+  box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:.25s; display:flex; align-items:center; gap:9px}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+.toast svg{width:17px; height:17px; fill:var(--ok)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1; transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr; gap:26px}
+  .feat{order:-1}
+  .app-grid{grid-template-columns:1fr; padding:26px}
+  .cartouche{grid-template-columns:1fr 1fr}
+  .cartouche .cell:nth-child(2){border-inline-end:none}
+}
+@media (max-width:720px){
+  .nav{display:none}
+  .burger{display:block}
+  .nav.show{display:flex; position:absolute; top:var(--topbar); left:0; right:0; flex-direction:column; gap:2px;
+    background:rgba(9,17,29,.98); border-bottom:1px solid var(--line); padding:10px 16px}
+  .nav.show a{padding:11px 8px}
+  .sheet{padding:38px 20px 0}
+  .cartouche{margin:24px -20px 0}
+  .feat-list{grid-template-columns:1fr}
+  .toolbar{position:static}
+}
+@media (max-width:420px){
+  .cartouche{grid-template-columns:1fr 1fr}
+  .cartouche .v{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important; animation:none !important; scroll-behavior:auto}
+  .reveal{opacity:1; transform:none}
+}
+:focus-visible{outline:2px solid var(--blue); outline-offset:2px; border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="أرواح تقرا ARWAH TAKRA, accueil">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0E1A2B"/><g stroke="#E94E1F" stroke-width="2"><circle cx="16" cy="16" r="7" fill="none"/><line x1="16" y1="2" x2="16" y2="30"/><line x1="2" y1="16" x2="30" y2="16"/></g></svg>
+      <span class="names"><span class="ar">أرواح تقرا</span><span class="lat">ARWAH&nbsp;TAKRA</span></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#videos">Vidéos</a>
+      <a href="#exams">Examens</a>
+      <a href="#app">Application</a>
+      <a href="#book">Livre</a>
+      <a href="#about">À propos</a>
+    </nav>
+    <a class="btn btn--yt btn--sm" id="ytTop" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.4 12 31 31 0 0 0 23 7.5zM9.8 15.3V8.7l5.7 3.3z"/></svg>
+      Chaîne
+    </a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="sheet reveal">
+      <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Chaîne · Matari Zakaria · Béton armé 🇩🇿</span>
+          <div class="logo-ar">أرواح تقرا</div>
+          <div class="logo-lat">ARWAH TAKRA</div>
+          <p class="lead">Toutes les vidéos du cours AutoCAD &amp; béton armé, réunies en un seul endroit.</p>
+          <p class="sub">Le dessin technique expliqué pas à pas : outils de base, éléments de structure, coupes &amp; cotations, ferraillage. Choisis une vidéo et lance-toi.</p>
+          <div class="hero-cta">
+            <a class="btn btn--primary" href="#videos">
+              <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+              Explorer les vidéos
+            </a>
+            <a class="btn btn--ghost" href="#app">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+              Télécharger l'application
+            </a>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="label"><span class="dot"></span> À la une — dernière vidéo</div>
+          <div class="feat-card" id="featCard">
+            <img id="featImg" alt="" loading="eager">
+            <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+            <div class="ttl" id="featTtl">Chargement…</div>
+          </div>
+        </div>
+      </div>
+      <div class="cartouche">
+        <div class="cell"><div class="k">Vidéos</div><div class="v" id="statVideos">—</div></div>
+        <div class="cell"><div class="k">Modules</div><div class="v">4 <small>thèmes</small></div></div>
+        <div class="cell"><div class="k">Sujets d'examen</div><div class="v" id="statExams">—</div></div>
+        <div class="cell"><div class="k">Application</div><div class="v">1 <small>à installer</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEOS ============ -->
+<section class="section" id="videos">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Bibliothèque</span>
+        <h2>Vidéos du cours</h2>
+        <p>Clique sur une vidéo pour la regarder ici, directement sur la plateforme. Filtre par thème ou recherche un sujet précis.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+        <input type="search" id="search" placeholder="Rechercher une vidéo (ex. poutre, ferraillage, calque…)" aria-label="Rechercher une vidéo">
+      </label>
+      <div class="chips" id="chips"></div>
+      <div class="count" id="count"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ============ EXAMS ============ -->
+<section class="section" id="exams">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Entraînement</span>
+        <h2>Sujets &amp; examens</h2>
+        <p>Concours de magister et de doctorat, examens et exercices — classés par module (MMC · RDM · dynamique des structures) et par type. Téléchargez ou consultez directement.</p>
+      </div>
+      <button class="btn btn--ghost btn--sm" onclick="openDrawer('exams')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Ajouter un sujet
+      </button>
+    </div>
+
+    <div class="toolbar toolbar--static">
+      <label class="search">
+        <svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+        <input type="search" id="examSearch" placeholder="Rechercher un sujet (ex. Mohr, poutre, modes propres…)" aria-label="Rechercher un sujet">
+      </label>
+      <div class="chips" id="examChips"></div>
+      <div class="count" id="examCount"></div>
+    </div>
+
+    <div class="exam-grid" id="examGrid"></div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section class="section" id="app">
+  <div class="wrap">
+    <div class="app reveal">
+      <div class="app-grid">
+        <div class="app-copy">
+          <span class="eyebrow">Application compagnon</span>
+          <h2>AutoCAD Master Suite</h2>
+          <p>L'application qui accompagne le livre « Les éléments structuraux sur AutoCAD ». Révise, entraîne-toi et garde tout à portée de main — même hors connexion une fois ouverte.</p>
+          <ul class="feat-list">
+            <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Vidéos du cours</li>
+            <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Atelier des commandes</li>
+            <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Quiz &amp; flashcards</li>
+            <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Quêtes de progression</li>
+            <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Assistant technique</li>
+            <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Français · English · العربية</li>
+          </ul>
+          <div class="app-cta">
+            <a class="btn btn--primary" href="AutoCAD_Master_Suite_v2.html" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+              Télécharger l'application
+            </a>
+            <a class="btn btn--ghost" href="AutoCAD_Master_Suite_v2.html" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9M5 7v12h12"/></svg>
+              Ouvrir un aperçu
+            </a>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="tt">Installation en 3 étapes</div>
+          <div class="step"><div class="num">1</div><div class="tx"><b>Télécharge le fichier</b><span>Un seul fichier <code>.html</code>, rien à installer d'autre.</span></div></div>
+          <div class="step"><div class="num">2</div><div class="tx"><b>Ouvre-le dans ton navigateur</b><span>Double-clic sur le fichier (Chrome conseillé).</span></div></div>
+          <div class="step"><div class="num">3</div><div class="tx"><b>Ajoute-le à l'écran d'accueil</b><span>Sur téléphone : menu ⋮ → « Ajouter à l'écran d'accueil ». L'app s'ouvre alors comme une vraie application.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LE LIVRE ============ -->
+<section class="section" id="book">
+  <div class="wrap">
+    <div class="book reveal">
+      <div class="book-grid">
+        <div class="book-cover" id="bookCover"></div>
+        <div class="book-info">
+          <span class="eyebrow">Le livre</span>
+          <h2 id="bookTitle"></h2>
+          <p class="book-author" id="bookAuthor"></p>
+          <p class="book-desc" id="bookDesc"></p>
+          <div class="book-price" id="bookPrice"></div>
+          <div class="book-cta" id="bookCta"></div>
+          <div class="order">
+            <div class="ot">Commander le livre</div>
+            <div class="of-grid">
+              <input id="ordName" placeholder="Nom et prénom">
+              <input id="ordPhone" placeholder="Téléphone">
+              <input id="ordCity" placeholder="Wilaya / ville">
+              <input id="ordQty" type="number" min="1" value="1" placeholder="Quantité">
+            </div>
+            <button class="btn btn--wa" id="orderBtn" style="width:100%; justify-content:center">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#06351c"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 0 1 12 4zm4.6 10.3c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4 5 5 0 0 0 3 .7 2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+              Commander via WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about" style="padding-top:8px">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:14px">
+      <div>
+        <span class="eyebrow">À propos</span>
+        <h2>أرواح تقرا — apprendre, simplement</h2>
+        <p>Une plateforme pensée pour les étudiants et techniciens du BTP : retrouve les cours vidéo de Matari Zakaria, entraîne-toi sur des sujets d'examen, et installe l'application compagnon. Le savoir partagé, à ton rythme. Les supports et dessins du cours sont réalisés avec AutoCAD.</p>
+      </div>
+      <a class="btn btn--yt" id="ytAbout" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#fff" width="18" height="18"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.4 12 31 31 0 0 0 23 7.5zM9.8 15.3V8.7l5.7 3.3z"/></svg>
+        Voir la chaîne YouTube
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="ft-brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0E1A2B"/><g stroke="#E94E1F" stroke-width="2"><circle cx="16" cy="16" r="7" fill="none"/><line x1="16" y1="2" x2="16" y2="30"/><line x1="2" y1="16" x2="30" y2="16"/></g></svg>
+      <div>
+        <div class="ar">أرواح تقرا</div>
+        <p>Cours AutoCAD &amp; béton armé · Matari Zakaria</p>
+      </div>
+    </div>
+    <div class="ft-links">
+      <a href="#videos">Vidéos</a>
+      <a href="#exams">Sujets d'examen</a>
+      <a href="#app">Application</a>
+      <a id="ytFoot" href="#" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL PLAYER ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Fermer">✕</button>
+    <div class="frame"><iframe id="player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="modal-foot">
+      <button class="nav-btn" id="prevBtn" aria-label="Vidéo précédente">‹</button>
+      <h3 id="modalTtl"></h3>
+      <button class="nav-btn" id="nextBtn" aria-label="Vidéo suivante">›</button>
+      <a class="btn btn--yt btn--sm" id="modalYt" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#fff" width="15" height="15"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.4 12 31 31 0 0 0 23 7.5zM9.8 15.3V8.7l5.7 3.3z"/></svg>
+        YouTube
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MANAGE DRAWER ============ -->
+<button class="fab" id="fab" aria-label="Gérer le contenu">
+  <svg viewBox="0 0 24 24"><path d="M19.4 13a7.8 7.8 0 0 0 .1-1 7.8 7.8 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1l-.4-2.5H9.1l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4L2.6 11a7.8 7.8 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.4 2.5h5.8l.4-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+  Gérer
+</button>
+<div class="drawer" id="drawer">
+  <div class="drawer-box">
+    <div class="dh">
+      <h3>Gérer le contenu</h3>
+      <button id="drawerClose" aria-label="Fermer">✕</button>
+    </div>
+    <div class="note">Tes ajouts sont enregistrés <b>dans ce navigateur</b> pour un aperçu immédiat. Pour qu'ils apparaissent <b>pour tous les visiteurs</b> du site en ligne, clique sur <b>« Exporter »</b> puis colle le contenu dans le bloc DONNÉES en haut du fichier <code>index.html</code>.</div>
+    <div class="tabs">
+      <button class="active" data-tab="v">Vidéos</button>
+      <button data-tab="e">Examens</button>
+      <button data-tab="l">Livre</button>
+    </div>
+
+    <!-- videos tab -->
+    <div id="tab-v">
+      <div class="field">
+        <label>Lien de la vidéo YouTube</label>
+        <input type="url" id="addUrl" placeholder="https://www.youtube.com/watch?v=…">
+      </div>
+      <div class="field">
+        <label>Thème (optionnel)</label>
+        <select id="addCat">
+          <option value="">Détecter automatiquement</option>
+          <option>Outils de base</option>
+          <option>Éléments de structure</option>
+          <option>Coupes &amp; cotations</option>
+          <option>Ferraillage</option>
+          <option>Autres</option>
+        </select>
+      </div>
+      <button class="btn btn--primary btn--sm" id="addVideoBtn" style="width:100%; justify-content:center">+ Ajouter la vidéo</button>
+      <div style="margin:16px 0 8px; font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; color:var(--faint); text-transform:uppercase">Vidéos actuelles</div>
+      <div id="vList"></div>
+    </div>
+
+    <!-- exams tab -->
+    <div id="tab-e" style="display:none">
+      <div class="field"><label>Titre du sujet</label><input id="exTitle" placeholder="Ex. Examen — Ferraillage d'un poteau"></div>
+      <div class="grid2">
+        <div class="field"><label>Module</label>
+          <select id="exMod"><option>MMC</option><option>RDM</option><option>DDS</option><option>Outils de base</option><option>Éléments de structure</option><option>Coupes &amp; cotations</option><option>Ferraillage</option><option>Général</option></select>
+        </div>
+        <div class="field"><label>Type</label>
+          <select id="exType"><option>Examen</option><option>Doctorat</option><option>TD</option><option>Rattrapage</option><option>Devoir</option></select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Année</label><input id="exYear" placeholder="2024"></div>
+        <div class="field"><label>Lien (PDF / Drive)</label><input id="exUrl" placeholder="https://… (optionnel)"></div>
+      </div>
+      <label style="display:flex; align-items:center; gap:8px; font-size:.86rem; color:var(--dim); margin-bottom:12px"><input type="checkbox" id="exCorrige" style="width:auto"> Corrigé inclus</label>
+      <button class="btn btn--primary btn--sm" id="addExamBtn" style="width:100%; justify-content:center">+ Ajouter le sujet</button>
+      <div style="margin:16px 0 8px; font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; color:var(--faint); text-transform:uppercase">Sujets actuels</div>
+      <div id="eList"></div>
+    </div>
+
+    <div id="tab-l" style="display:none">
+      <div class="field"><label>Titre du livre</label><input id="bkTitle"></div>
+      <div class="field"><label>Auteur</label><input id="bkAuthor"></div>
+      <div class="field"><label>Description</label><input id="bkDesc"></div>
+      <div class="grid2">
+        <div class="field"><label>Prix (ex. 2500 DA)</label><input id="bkPrice"></div>
+        <div class="field"><label>WhatsApp commande (ex. 213…)</label><input id="bkWa" placeholder="213XXXXXXXXX"></div>
+      </div>
+      <div class="field"><label>Lien d'achat direct (optionnel)</label><input id="bkBuy" placeholder="https://…"></div>
+      <div class="field"><label>Image de couverture (optionnel)</label><input id="bkCover" placeholder="ressources/livre.jpg"></div>
+      <button class="btn btn--primary btn--sm" id="saveBookBtn" style="width:100%; justify-content:center">Enregistrer le livre</button>
+      <div style="margin-top:12px; font-size:.78rem; color:var(--faint); line-height:1.5">Le numéro WhatsApp active le bouton « Commander ». Format international sans « + » (ex. 213 pour l'Algérie).</div>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:20px; border-top:1px solid var(--line-soft); padding-top:16px">
+      <button class="btn btn--ghost btn--sm" id="exportBtn" style="flex:1; justify-content:center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+        Exporter les données
+      </button>
+      <button class="btn btn--sm" id="resetBtn" style="flex:0 0 auto; color:var(--err,#ef4444); border:1px solid var(--line)">Réinitialiser</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span id="toastMsg"></span></div>
+
+<script>
+/* =========================================================
+   DONNÉES  (modifiable — c'est ici qu'on ajoute du contenu)
+   ========================================================= */
+
+// 1) Le lien de TA chaîne YouTube (remplace par ton URL, ex: https://www.youtube.com/@TaChaine)
+const CHANNEL_URL = "https://www.youtube.com/results?search_query=Matari+Zakaria+AutoCAD";
+
+// 2) Les vidéos (identifiants YouTube). Pour en ajouter, mets l'ID entre guillemets.
+//    L'ID est ce qui suit "watch?v=" dans le lien.  Tu peux aussi utiliser le bouton « Gérer ».
+const DEFAULT_VIDEO_IDS = [
+  "TURZW834dz0","AQoQSXXDgwY","r8j4PHA2Axo","qaIOuk-ifJA","9HmwcnddaSQ","aOMr8enK8Bs",
+  "7v8xW7R7YL4","y-LbvY_wg2g","22ScAOJKxfQ","xHDL627bHY8","iI5yLDmKOpo","rmcVTG_CoUg",
+  "A5Bqzx61Irk","8LHY3CJ_cZU","Y6kQUcHQwEg","9EgDTNATuGc","iJ3jFxKzuuc","_YEydXRYTjA",
+  "4ZQZ935NpIM","coo0_TCYzRg","w3p3L8UtiLU","kn_0Z4u3rbA","QUdziVJbVck","mn0JaIVDJEA",
+  "aXByM48xfb8","g8s3h8b4F3U","7Yt88SKFHvM","F092fZcjcnU","9WHKLWjnMMI","gkrWJYAiaIU",
+  "splmMGA-Dco","6u4ElO4ao3s","eTYGQmblcXY","B9qXUjMGBxg","FRQjlA_6O_w","sgrioOmynfA",
+  "LsmmzFWxlbc","jpfK_UAnnJ8","1dWh1Ll6yns","D7SPj8P6QHI","ZF-S5HQuc-Y","SPbOWtqUzYM",
+  "s4ahNVs9_-U","218sHKZSFVE","qkGPAT2PyZg","GicGkl8fAFk","3MDpWTL7q3o","GaEFgZb_Tnc",
+  "rD9Vlri6g34"
+];
+
+// 3) Sujets d'examen (exemples — remplace par les tiens). url:"" = bouton « bientôt ».
+// 3) Sujets & exercices. type: "Examen" | "Doctorat" | "TD". mod: "MMC" | "RDM" | "DDS" | ...
+//    file = fichier fourni (dans le dossier ressources/) ; ou url = lien externe (PDF/Drive).
+const DEFAULT_EXAMS = [
+  // ----- Doctorat -----
+  {t:"Concours doctorat — Dynamique des structures", mod:"DDS", year:"2012", type:"Doctorat", corrige:false,
+   file:"ressources/sidi_belabess2012DOC.jpg", desc:"Poutre en flexion à 2 masses, structure à 2 DDL et château d'eau soumis au vent (impulsion triangulaire)."},
+  {t:"Concours doctorat — Dynamique des structures", mod:"DDS", year:"2015", type:"Doctorat", corrige:false,
+   file:"ressources/DDS_001.jpg", desc:"Systèmes à plusieurs degrés de liberté : matrices [M] et [K], pulsations et modes propres, orthogonalité, amortissement."},
+  {t:"Concours doctorat — Vibrations & mécanique du solide (Tlemcen)", mod:"DDS", year:"2012", type:"Doctorat", corrige:false,
+   file:"ressources/tlemcen2012DOC.jpg", desc:"Vibrations : décrément logarithmique, système tige-ressort-amortisseur. Mécanique du solide : matrice de transformation, tenseur des contraintes."},
+
+  {t:"Concours doctorat \u2014 Résistance des matériaux (Biskra)", mod:"RDM", year:"2015", type:"Doctorat", corrige:false,
+   file:"ressources/11204864_888495931234457_1437975818940592379_n.jpg", desc:"Flèche d'une console triangulée (méthode de Mohr), déplacement vertical par Castigliano et diagrammes N, T, M d'un arc circulaire."},
+  {t:"Concours doctorat \u2014 Analyse des structures (variante B)", mod:"RDM", year:"", type:"Doctorat", corrige:false,
+   file:"ressources/14054092_319533148397763_3918014160922096360_n.jpg", desc:"Poutre continue ABC (moment sur appui, appui-ressort), portique (diagramme du moment) et structure en barres hyperstatique."},
+
+  // ----- Concours de magister -----
+  {t:"Concours magister — Dynamique des structures (poutre-console)", mod:"DDS", year:"2001", type:"Magister", corrige:false,
+   file:"ressources/Councours-magist-SBA_GCAlgerie_com__Page_11.jpg", desc:"Système poutre-console à 3 masses : matrices de masse, de flexibilité et de rigidité, pulsations et matrice modale."},
+  {t:"Concours magister — Dynamique des structures (choix 2)", mod:"DDS", year:"2001", type:"Magister", corrige:false,
+   file:"ressources/1.jpg", desc:"Force statique équivalente sous séisme (El Centro 1940) et équation du mouvement d'un système disque-masse."},
+  {t:"Concours magister — Dynamique des structures (choix 1)", mod:"DDS", year:"2001", type:"Magister", corrige:false,
+   file:"ressources/2.jpg", desc:"Structure R+1 par la méthode modale spectrale (RPA99) : participation modale, efforts par mode, effort tranchant à la base, déplacements."},
+  {t:"Concours magister — Dynamique des structures", mod:"DDS", year:"2002", type:"Magister", corrige:false,
+   file:"ressources/7.jpg", desc:"Portique m=5 t/ml sous charge triangulaire : déformée, moment et effort tranchant à la base à t=0,1 s."},
+  {t:"Concours magister — Dynamique des structures (Rayleigh)", mod:"DDS", year:"2005", type:"Magister", corrige:false,
+   file:"ressources/9.jpg", desc:"Questions de cours et méthode approchée de Rayleigh : période et mode fondamental d'un pont à une travée."},
+  {t:"Concours magister — Dynamique des structures (Rayleigh)", mod:"DDS", year:"2005", type:"Magister", corrige:false,
+   file:"ressources/Councours-magist-SBA_GCAlgerie_com__Page_08.jpg", desc:"Méthode de Rayleigh sur un pont idéalisé, avec questions de cours (DDL, modes propres, torsion, ductilité, orthogonalité)."},
+  {t:"Concours magister — Analyse des structures", mod:"RDM", year:"2002", type:"Magister", corrige:false,
+   file:"ressources/10.jpg", desc:"Rigidité d'une barre bi-encastrée (4EI/L), degré d'hyperstaticité et matrice de rigidité d'un portique par la méthode des déformations."},
+  {t:"Concours magister — Matériaux innovants en génie civil", mod:"Matériaux", year:"2007", type:"Magister", corrige:false,
+   file:"ressources/12.jpg", desc:"Hydratation du ciment, fumée de silice, géotextiles & géomembranes, bétons légers et influence de la section sur la résistance."},
+  {t:"Concours post-graduation — Analyse des structures (RDM)", mod:"RDM", year:"", type:"Magister", corrige:false,
+   file:"ressources/MAJ1.jpg", desc:"Isostaticité de systèmes de barres, diagrammes des efforts internes et rotation au niveau d'un appui (EI = 840 t·m²)."},
+
+  // ----- Examens : Dynamique des structures -----
+  {t:"Examen — Dynamique des structures (L3)", mod:"DDS", year:"2010", type:"Examen", corrige:false,
+   file:"ressources/1380835_536935133049605_1587988280_n.jpg", desc:"Matrice de masse et de rigidité, fréquences et modes de vibration d'une structure à étages."},
+  {t:"EMD 1 — Dynamique des structures", mod:"DDS", year:"2009", type:"Examen", corrige:false,
+   file:"ressources/1381287_536935199716265_261017423_n.jpg", desc:"Système à 1 DDL : vibrations libres, décrément logarithmique, masse, rigidité et réponse temporelle."},
+  {t:"EMD 1 — Dynamique des structures", mod:"DDS", year:"2010", type:"Examen", corrige:false,
+   file:"ressources/1385163_536935103049608_1179895029_n.jpg", desc:"Vibration libre avec conditions initiales, puis réponse à un chargement harmonique."},
+
+  // ----- Examens : Résistance des matériaux -----
+  {t:"Examen de rattrapage — Résistance des matériaux", mod:"RDM", year:"2012", type:"Examen", corrige:true,
+   file:"ressources/EXAMEN_DE_RATTRAPAGE_CORRIGE_DE_RDM_GC_2011-2012.PDF", desc:"Réactions d'appuis, diagrammes de l'effort tranchant et du moment fléchissant. Corrigé détaillé inclus."},
+  {t:"Examen de remplacement — Résistance des matériaux", mod:"RDM", year:"2012", type:"Examen", corrige:true,
+   file:"ressources/EXAMEN_CORRIGE_EXAMEN_DE_REMPLACEMENT_DE_RDM_S4_2011-2012.PDF", desc:"Réactions d'appuis, efforts internes (T, M) et caractéristiques géométriques d'une section. Corrigé inclus."},
+  {t:"Examen de RDM — méthode des forces & Castigliano", mod:"RDM", year:"", type:"Examen", corrige:false,
+   file:"ressources/1396663_447495292029560_351800067_n.jpg", desc:"Portique ABC par la méthode des forces (coefficients d'influence, inconnues hyperstatiques, diagramme des moments) et exercice de Castigliano."},
+  {t:"Examen de RDM — moments d'encastrement & portique", mod:"RDM", year:"", type:"Examen", corrige:false,
+   file:"ressources/1420037_447495282029561_522877059_n.jpg", desc:"Poutre doublement encastrée (moments d'encastrement sous rotation/déplacement) et tracé du moment fléchissant d'un portique."},
+  {t:"Examen de RDM — console isostatique & énergie", mod:"RDM", year:"", type:"Examen", corrige:false,
+   file:"ressources/1456833_447495308696225_1555758207_n.jpg", desc:"Console isostatique : positions de la charge pour moment max/nul ; énergie de déformation et déplacement maximal par Castigliano."},
+  {t:"Examen de RDM — portique (méthode des forces)", mod:"RDM", year:"", type:"Examen", corrige:false,
+   file:"ressources/1458893_447495305362892_1050500922_n.jpg", desc:"Portique ABC à EI constant : système fondamental, coefficients d'influence, inconnues hyperstatiques et diagramme des moments fléchissants."},
+  {t:"Examen — RDM & élasticité", mod:"RDM", year:"", type:"Examen", corrige:false,
+   file:"ressources/22p2.jpg", desc:"Portique : diagrammes M, N, T, contraintes maximales et déplacements. Élasticité : milieux isotrope/homogène et contraintes principales d'un tenseur."},
+
+  // ----- Examens : Mécanique des milieux continus -----
+  {t:"EMD 1 — Mécanique des milieux continus", mod:"MMC", year:"2013", type:"Examen", corrige:false,
+   file:"ressources/EMD_1_MMC_2013.docx", desc:"Calcul indiciel, tenseur des contraintes, contraintes et directions principales, invariants."},
+  {t:"EMD 1 — Mécanique des milieux continus", mod:"MMC", year:"2012", type:"Examen", corrige:false,
+   file:"ressources/emd_1_mmc_2012.docx", desc:"État de contraintes en un point, contraintes principales et cercle de Mohr."},
+  {t:"EMD 1 — Mécanique des milieux continus", mod:"MMC", year:"2011", type:"Examen", corrige:false,
+   file:"ressources/emd_1__mmc_2011.docx", desc:"Notation indicielle, tenseur des contraintes et vecteur contrainte sur une facette."},
+  {t:"EMD 1 — Mécanique des milieux continus", mod:"MMC", year:"2010", type:"Examen", corrige:false,
+   file:"ressources/EMD1MMCITEH07.pdf", desc:"Tenseur des contraintes, changement de repère, contraintes principales et invariants."},
+  {t:"EMD 1 — Mécanique des milieux continus", mod:"MMC", year:"2009", type:"Examen", corrige:false,
+   file:"ressources/EMD1MMCIETH06.docx", desc:"Calcul tensoriel (symboles de permutation), tenseur des contraintes et directions principales."},
+  {t:"Examen — Mécanique des milieux continus (L3)", mod:"MMC", year:"2011", type:"Examen", corrige:false,
+   file:"ressources/exam_mmc_L3_2011_session1.pdf", desc:"État de contrainte et de déformation, rosette à 45°, cercles de Mohr et loi de Hooke."},
+  {t:"EMD 2 — Mécanique des milieux continus", mod:"MMC", year:"2012", type:"Examen", corrige:false,
+   file:"ressources/EMD_2_MMC_2012.docx", desc:"Déformations, lois de comportement et élasticité linéaire."},
+  {t:"EMD 2 — Mécanique des milieux continus", mod:"MMC", year:"2011", type:"Examen", corrige:false,
+   file:"ressources/emd2MMC2011.docx", desc:"Tenseur des déformations, élasticité et applications."},
+  {t:"EMD 2 — Mécanique des milieux continus", mod:"MMC", year:"2010", type:"Examen", corrige:false,
+   file:"ressources/emd2mmc2010.docx", desc:"Déformations et contraintes, comportement élastique du solide."},
+  {t:"EMD 2 — Mécanique des milieux continus", mod:"MMC", year:"2009", type:"Examen", corrige:false,
+   file:"ressources/EMD2MMCIETH06.docx", desc:"Champs de déformation et de contrainte, élasticité linéaire."},
+
+  // ----- RDM : ENP, Blida & corrigé -----
+  {t:"Concours magister \u2014 RDM I (Blida)", mod:"RDM", year:"2011", type:"Magister", corrige:false,
+   file:"ressources/BLIDA_GCAlgerie_com__Page_5.jpg", desc:"Dimensionnement d'une console (contraintes admissibles, P=20 kN) et force empêchant le déplacement d'un point d'une console chargée."},
+  {t:"EMD 1 \u2014 RDM (ENP)", mod:"RDM", year:"2006", type:"Examen", corrige:false,
+   file:"ressources/2006.JPG", desc:"Section en T : centre géométrique et inerties principales ; efforts internes, méthode des nœuds et diagrammes N, T, M d'un portique."},
+  {t:"EMD 1 \u2014 RDM (ENP)", mod:"RDM", year:"2007", type:"Examen", corrige:false,
+   file:"ressources/2007.JPG", desc:"Cornière équilatérale : centre de gravité et moment d'inertie centrifuge ; diagrammes de l'effort tranchant et du moment fléchissant."},
+  {t:"EMD 1 \u2014 RDM (ENP, partie 1)", mod:"RDM", year:"2010", type:"Examen", corrige:false,
+   file:"ressources/2011.jpg", desc:"Caractéristiques d'une section (centre de gravité, inerties, axes principaux) et diagrammes N, T, M d'un portique cantilever."},
+  {t:"EMD 1 \u2014 RDM (ENP, partie 2)", mod:"RDM", year:"2010", type:"Examen", corrige:false,
+   file:"ressources/DSC00151.JPG", desc:"Suite : diagrammes N, T, M d'un portique cantilever et tige bi-encastrée chargée axialement (hyperstaticité)."},
+  {t:"Corrigé \u2014 réactions d'appui (système avec rotule)", mod:"RDM", year:"", type:"Examen", corrige:true,
+   file:"ressources/DSC00152.JPG", desc:"Calcul détaillé des réactions d'appui d'un portique avec rotule : équations d'équilibre et vérification."},
+
+  // ----- Exercices / TD -----
+  {t:"Exercice — Élasticité (champ de déplacements)", mod:"MMC", year:"", type:"TD", corrige:false,
+   file:"ressources/972487_447495285362894_485484156_n.jpg", desc:"Champ de déplacements plan : tenseurs des déformations et des rotations infinitésimaux ; points sans déformation."},
+  {t:"Exercice — Élasticité (tenseur des contraintes)", mod:"MMC", year:"", type:"TD", corrige:false,
+   file:"ressources/1462109_447495295362893_389828316_n.jpg", desc:"Tenseur des contraintes en un point : plan à vecteur contrainte nul, contraintes et directions principales, cisaillement maximal."},
+  {t:"Exercice — Rotation d'une poutre (Castigliano)", mod:"RDM", year:"", type:"TD", corrige:false,
+   file:"ressources/1388608_447495265362896_1990379478_n.jpg", desc:"Rotation de la section à l'extrémité libre d'une poutre sous charge répartie, par le théorème de Castigliano."}
+];
+
+
+// 4) Le livre à vendre (modifiable ici ou via le bouton « Gérer › Livre »)
+const DEFAULT_BOOK = {
+  title:"Les éléments structuraux sur AutoCAD",
+  author:"par Dr Matari Zakaria",
+  desc:"Le livre de référence du cours : poteaux, poutres, poutrelles, balcons, coupes, cotations et ferraillage sur AutoCAD — pas à pas.",
+  price:"",            // ex. "2500 DA" (laissez vide pour masquer)
+  whatsapp:"213774882537",  // numéro pour les commandes, format international SANS +, ex. "213700000000"
+  buyUrl:"",           // lien d'achat / paiement direct (optionnel)
+  cover:""             // image de couverture, ex. "ressources/livre.jpg"
+};
+
+/* ========================= MOTEUR ========================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem("rt4_"+k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem("rt4_"+k, JSON.stringify(v)); return true; } catch(e){ return false; } },
+  del(k){ try { localStorage.removeItem("rt4_"+k); } catch(e){} }
+};
+
+// state
+let videoIds = store.get("videos") || DEFAULT_VIDEO_IDS.slice();
+let exams    = store.get("exams")  || DEFAULT_EXAMS.slice();
+let overrides= store.get("cats")   || {};               // {id: category}
+let watched  = new Set(store.get("watched") || []);
+let titles   = store.get("titles") || {};               // {id: title} cache
+let book     = store.get("book")   || DEFAULT_BOOK;      // livre à vendre
+let activeCat = "Tous";
+let query = "";
+const CATS = ["Tous","Outils de base","Éléments de structure","Coupes & cotations","Ferraillage","Autres"];
+
+// links
+[ "#ytTop","#ytAbout","#ytFoot" ].forEach(s=>{ const a=$(s); if(a) a.href = CHANNEL_URL; });
+
+// helpers
+const thumb = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+const thumbFallback = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const watchUrl = id => `https://www.youtube.com/watch?v=${id}`;
+const embedUrl = id => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+
+function parseId(input){
+  if(!input) return null;
+  input = input.trim();
+  if(/^[\w-]{11}$/.test(input)) return input;
+  try{
+    const u = new URL(input);
+    if(u.searchParams.get("v")) return u.searchParams.get("v");
+    const m = u.pathname.match(/\/(embed|shorts|video|live)\/([\w-]{11})/);
+    if(m) return m[2];
+    if(u.hostname.includes("youtu.be")) return u.pathname.slice(1,12);
+  }catch(e){
+    const m = input.match(/([\w-]{11})/);
+    if(m) return m[1];
+  }
+  return null;
+}
+
+function autoCat(title){
+  const t = (title||"").toLowerCase();
+  if(/ferraill|barre|enrobage|r[ée]part|\brpa\b|armature|acier|crochet|treillis|cadre|[ée]trier|recouvrement|scellement/.test(t)) return "Ferraillage";
+  if(/poteau|poutre|poutrelle|balcon|semelle|fondation|dalle|escalier|voile|cha[îi]nage|longrine|nervure|linteau|radier|plancher/.test(t)) return "Éléments de structure";
+  if(/coupe|cotation|\bcote|[ée]chelle|[ée]l[ée]vation|fa[çc]ade|coffrage|hachure|habillage|l[ée]gende/.test(t)) return "Coupes & cotations";
+  if(/calque|layer|\bbloc|ortho|accrochage|osnap|raccourci|polyligne|mise en page|pr[ée]sentation|impression|initiation|interface|d[ée]buter|d[ée]couverte|\bbase|d[ée]marrer|attribut/.test(t)) return "Outils de base";
+  return "Autres";
+}
+const catOf = id => overrides[id] || autoCat(titles[id]) ;
+
+function toast(msg){
+  const t=$("#toast"); $("#toastMsg").textContent=msg; t.classList.add("show");
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+/* ---------- render videos ---------- */
+function videoCard(id, i){
+  const cat = catOf(id);
+  const title = titles[id] || `Vidéo ${String(i+1).padStart(2,"0")}`;
+  const isW = watched.has(id);
+  const el = document.createElement("article");
+  el.className = "vcard" + (isW ? " is-watched":"");
+  el.dataset.id = id;
+  el.innerHTML = `
+    <div class="thumb">
+      <span class="corner tl"></span><span class="corner br"></span>
+      <span class="idx">Nº ${String(i+1).padStart(2,"0")}</span>
+      <span class="watched-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span>
+      <img loading="lazy" alt="${title.replace(/"/g,'&quot;')}" src="${thumb(id)}"
+           onerror="this.onerror=null;this.src='${thumbFallback(id)}'">
+      <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+    </div>
+    <div class="body">
+      <span class="tag">${cat}</span>
+      <h3 data-title>${title}</h3>
+      <div class="row">
+        <span class="open"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Regarder</span>
+        <button class="mark-btn" title="Marquer comme vue" aria-label="Marquer comme vue">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+        </button>
+      </div>
+    </div>`;
+  el.querySelector(".thumb").addEventListener("click", ()=>openModal(id));
+  el.querySelector(".open").addEventListener("click", ()=>openModal(id));
+  el.querySelector(".mark-btn").addEventListener("click", e=>{ e.stopPropagation(); toggleWatched(id); });
+  return el;
+}
+
+function renderGrid(){
+  const grid = $("#grid"); grid.innerHTML="";
+  const list = videoIds
+    .map((id,i)=>({id,i}))
+    .filter(({id})=>{
+      const okCat = activeCat==="Tous" || catOf(id)===activeCat;
+      const okQ = !query || (titles[id]||"").toLowerCase().includes(query) || catOf(id).toLowerCase().includes(query);
+      return okCat && okQ;
+    });
+  if(!list.length){
+    grid.innerHTML = `<div class="empty">Aucune vidéo ne correspond. Essaie un autre mot-clé ou le thème « Tous ».</div>`;
+  } else {
+    const frag = document.createDocumentFragment();
+    list.forEach(({id,i})=> frag.appendChild(videoCard(id,i)));
+    grid.appendChild(frag);
+    observeReveal();
+  }
+  // count + progress
+  $("#count").innerHTML = `<b>${videoIds.length}</b> vidéos · <b>${watched.size}</b> vues`;
+  $("#statVideos").innerHTML = `${videoIds.length} <small>cours</small>`;
+  renderChips();
+}
+
+function renderChips(){
+  const wrap = $("#chips"); wrap.innerHTML="";
+  CATS.forEach(c=>{
+    const n = c==="Tous" ? videoIds.length : videoIds.filter(id=>catOf(id)===c).length;
+    if(c!=="Tous" && n===0) return;
+    const b=document.createElement("button");
+    b.className="chip"+(activeCat===c?" active":"");
+    b.innerHTML = `${c}<span class="n">${n}</span>`;
+    b.onclick=()=>{ activeCat=c; renderGrid(); };
+    wrap.appendChild(b);
+  });
+}
+
+function toggleWatched(id){
+  if(watched.has(id)) watched.delete(id); else watched.add(id);
+  store.set("watched",[...watched]);
+  const card = $(`.vcard[data-id="${id}"]`);
+  if(card) card.classList.toggle("is-watched", watched.has(id));
+  $("#count").innerHTML = `<b>${videoIds.length}</b> vidéos · <b>${watched.size}</b> vues`;
+}
+
+/* ---------- featured ---------- */
+function renderFeatured(){
+  const id = videoIds[0];
+  if(!id) return;
+  const img=$("#featImg");
+  img.src=thumb(id); img.onerror=function(){this.onerror=null;this.src=thumbFallback(id);};
+  img.alt = titles[id]||"Vidéo à la une";
+  $("#featTtl").textContent = titles[id] || "Dernière vidéo du cours";
+  $("#featCard").onclick = ()=>openModal(id);
+}
+
+/* ---------- title enrichment via oEmbed (CORS) ---------- */
+async function enrichTitles(){
+  const missing = videoIds.filter(id=>!titles[id]);
+  if(!missing.length){ return; }
+  const pool = 6;
+  let idx=0;
+  async function worker(){
+    while(idx<missing.length){
+      const id = missing[idx++];
+      try{
+        const r = await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${id}`);
+        const d = await r.json();
+        if(d && d.title && !/error/i.test(d.title)) titles[id]=d.title;
+      }catch(e){ /* keep fallback */ }
+      // live update this card if visible
+      const card=$(`.vcard[data-id="${id}"] [data-title]`);
+      if(card && titles[id]){ card.textContent=titles[id]; const tag=card.closest(".body").querySelector(".tag"); if(tag && !overrides[id]) tag.textContent=catOf(id); }
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(pool,missing.length)}, worker));
+  store.set("titles",titles);
+  renderGrid(); renderFeatured(); // titles + categories now accurate
+}
+
+/* ---------- modal player ---------- */
+let currentId=null, lastFocus=null;
+function openModal(id){
+  currentId=id; lastFocus=document.activeElement;
+  $("#player").src = embedUrl(id);
+  $("#modalTtl").textContent = titles[id] || "Vidéo du cours";
+  $("#modalYt").href = watchUrl(id);
+  const i = videoIds.indexOf(id);
+  $("#prevBtn").disabled = i<=0;
+  $("#nextBtn").disabled = i>=videoIds.length-1;
+  $("#modal").classList.add("open");
+  document.body.style.overflow="hidden";
+  $("#modalClose").focus();
+  if(!watched.has(id)) toggleWatched(id); // auto-mark on open
+}
+function closeModal(){
+  $("#modal").classList.remove("open");
+  $("#player").src="";
+  document.body.style.overflow="";
+  if(lastFocus) lastFocus.focus();
+}
+function step(d){
+  const i=videoIds.indexOf(currentId)+d;
+  if(i>=0 && i<videoIds.length) openModal(videoIds[i]);
+}
+$("#modalClose").onclick=closeModal;
+$("#prevBtn").onclick=()=>step(-1);
+$("#nextBtn").onclick=()=>step(1);
+$("#modal").addEventListener("click",e=>{ if(e.target.id==="modal") closeModal(); });
+document.addEventListener("keydown",e=>{
+  if(!$("#modal").classList.contains("open")) return;
+  if(e.key==="Escape") closeModal();
+  if(e.key==="ArrowLeft") step(-1);
+  if(e.key==="ArrowRight") step(1);
+});
+
+/* ---------- exams ---------- */
+let examCat="Tous", examQuery="";
+const EXAM_CATS=["Tous","DDS","RDM","MMC","Matériaux","Magister","Doctorat"];
+const isImg = s => /\.(jpe?g|png|webp|gif)$/i.test(s||"");
+const fileExt = s => { const m=(s||"").match(/\.([a-z0-9]+)$/i); return m?m[1].toUpperCase():""; };
+const examHref = x => x.file || x.url || "";
+const badgeClass = t => t==="Doctorat"?"doctorat":t==="Magister"?"magister":(t==="TD"?"td":"examen");
+const coverClass = m => m==="RDM"?"rdm":m==="DDS"?"dds":m==="Matériaux"?"mat":"";
+
+function renderExamChips(){
+  const wrap=$("#examChips"); if(!wrap) return; wrap.innerHTML="";
+  EXAM_CATS.forEach(c=>{
+    const n = c==="Tous" ? exams.length
+      : (c==="Doctorat"||c==="Magister") ? exams.filter(x=>x.type===c).length
+      : exams.filter(x=>x.mod===c).length;
+    if(c!=="Tous" && n===0) return;
+    const b=document.createElement("button");
+    b.className="chip"+(examCat===c?" active":"");
+    b.innerHTML=`${c}<span class="n">${n}</span>`;
+    b.onclick=()=>{ examCat=c; renderExams(); };
+    wrap.appendChild(b);
+  });
+}
+
+function examCard(x){
+  const href=examHref(x), img=isImg(href), ext=fileExt(href);
+  const el=document.createElement("article"); el.className="exam";
+  const media = (img && href)
+    ? `<img loading="lazy" alt="${(x.t||'').replace(/"/g,'&quot;')}" src="${href}">`
+    : `<div class="doc-cover ${coverClass(x.mod)}"><span class="corner tl"></span><span class="corner br"></span><div class="mod-big">${x.mod||"DOC"}</div><div class="mod-sub">${x.type||"Sujet"}</div></div>`;
+  const corrige = x.corrige ? `<span class="corrige"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Corrigé</span>` : "";
+  const extChip = (!img && ext) ? `<span class="ext">${ext}</span>` : "";
+  const action = href
+    ? `<a class="btn btn--primary btn--sm" href="${href}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="14" height="14"><path d="M14 3h7v7M21 3l-9 9M5 7v12h12"/></svg> ${img?"Voir le sujet":"Ouvrir / Télécharger"}</a>`
+    : `<div class="soon">📎 Lien à ajouter</div>`;
+  el.innerHTML=`
+    <div class="media"${href?` onclick="window.open('${href.replace(/'/g,"\\'")}','_blank','noopener')"`:""}>
+      <div class="badges"><span class="badge ${badgeClass(x.type)}">${x.type||"Sujet"}</span></div>
+      ${corrige}
+      ${media}
+      ${extChip}
+    </div>
+    <div class="body">
+      <span class="tag">${x.mod||"Général"}</span>
+      <h3>${x.t}</h3>
+      ${x.desc?`<p class="desc">${x.desc}</p>`:""}
+      <div class="meta"><span>🗓 ${x.year||"—"}</span>${x.corrige?`<span>✔ corrigé inclus</span>`:""}</div>
+      <div class="act">${action}</div>
+    </div>`;
+  return el;
+}
+
+function renderExams(){
+  const g=$("#examGrid"); g.innerHTML="";
+  const list=exams.filter(x=>{
+    const okCat = examCat==="Tous" || ((examCat==="Doctorat"||examCat==="Magister") ? x.type===examCat : x.mod===examCat);
+    const okQ = !examQuery || [x.t,x.mod,x.type,x.desc,x.year].join(" ").toLowerCase().includes(examQuery);
+    return okCat && okQ;
+  });
+  if(!list.length){ g.innerHTML=`<div class="empty">Aucun sujet ne correspond. Essaie un autre mot-clé ou « Tous ».</div>`; }
+  else { const frag=document.createDocumentFragment(); list.forEach(x=>frag.appendChild(examCard(x))); g.appendChild(frag); }
+  $("#examCount").innerHTML=`<b>${exams.length}</b> ressources`;
+  $("#statExams").innerHTML = `${exams.length} <small>sujets</small>`;
+  renderExamChips();
+}
+
+/* ---------- manage drawer ---------- */
+function openDrawer(tab){ $("#drawer").classList.add("open"); document.body.style.overflow="hidden"; if(tab) switchTab(tab); renderLists(); fillBookForm(); }
+function closeDrawer(){ $("#drawer").classList.remove("open"); document.body.style.overflow=""; }
+$("#fab").onclick=()=>openDrawer();
+$("#drawerClose").onclick=closeDrawer;
+$("#drawer").addEventListener("click",e=>{ if(e.target.id==="drawer") closeDrawer(); });
+function switchTab(t){
+  $$(".tabs button").forEach(b=>b.classList.toggle("active", b.dataset.tab===t));
+  $("#tab-v").style.display = t==="v"?"block":"none";
+  $("#tab-e").style.display = t==="e"?"block":"none";
+  $("#tab-l").style.display = t==="l"?"block":"none";
+}
+$$(".tabs button").forEach(b=> b.onclick=()=>switchTab(b.dataset.tab));
+
+function renderLists(){
+  const v=$("#vList"); v.innerHTML="";
+  videoIds.forEach(id=>{
+    const row=document.createElement("div"); row.className="list-item";
+    row.innerHTML=`
+      <img src="${thumbFallback(id)}" alt="">
+      <div class="li-tx"><b>${titles[id]||id}</b><span>${catOf(id)}</span></div>
+      <button class="del" title="Retirer">✕</button>`;
+    row.querySelector(".del").onclick=()=>{ videoIds=videoIds.filter(x=>x!==id); store.set("videos",videoIds); renderAll(); renderLists(); toast("Vidéo retirée"); };
+    v.appendChild(row);
+  });
+  const e=$("#eList"); e.innerHTML="";
+  exams.forEach((x,i)=>{
+    const row=document.createElement("div"); row.className="list-item";
+    row.innerHTML=`<div class="li-tx" style="padding-left:4px"><b>${x.t}</b><span>${x.type} · ${x.mod} · ${x.year||"—"}${x.corrige?" · corrigé":""}</span></div><button class="del" title="Retirer">✕</button>`;
+    row.querySelector(".del").onclick=()=>{ exams.splice(i,1); store.set("exams",exams); renderExams(); renderLists(); toast("Sujet retiré"); };
+    e.appendChild(row);
+  });
+}
+
+$("#addVideoBtn").onclick=async ()=>{
+  const id=parseId($("#addUrl").value);
+  if(!id){ toast("Lien non reconnu"); return; }
+  if(videoIds.includes(id)){ toast("Déjà dans la liste"); return; }
+  const cat=$("#addCat").value;
+  videoIds.unshift(id);
+  if(cat) overrides[id]=cat;
+  store.set("videos",videoIds); store.set("cats",overrides);
+  $("#addUrl").value="";
+  try{ const r=await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${id}`); const d=await r.json(); if(d&&d.title) { titles[id]=d.title; store.set("titles",titles);} }catch(e){}
+  renderAll(); renderLists(); toast("Vidéo ajoutée ✓");
+};
+$("#addExamBtn").onclick=()=>{
+  const t=$("#exTitle").value.trim();
+  if(!t){ toast("Indique un titre"); return; }
+  exams.unshift({t, mod:$("#exMod").value, type:$("#exType").value, year:$("#exYear").value.trim(), url:$("#exUrl").value.trim(), corrige:$("#exCorrige").checked});
+  store.set("exams",exams);
+  ["#exTitle","#exYear","#exUrl"].forEach(s=>$(s).value=""); $("#exCorrige").checked=false;
+  renderExams(); renderLists(); toast("Sujet ajouté ✓");
+};
+
+$("#exportBtn").onclick=()=>{
+  const data =
+`/* ===== DONNÉES ARWAH TAKRA — collez ce bloc dans index.html ===== */
+const CHANNEL_URL = ${JSON.stringify(CHANNEL_URL)};
+
+const DEFAULT_VIDEO_IDS = ${JSON.stringify(videoIds,null,2)};
+
+const DEFAULT_EXAMS = ${JSON.stringify(exams,null,2)};
+
+// Thèmes choisis manuellement (optionnel) :
+const SAVED_CATS = ${JSON.stringify(overrides,null,2)};
+
+// Le livre à vendre :
+const BOOK = ${JSON.stringify(book,null,2)};`;
+  const blob=new Blob([data],{type:"text/javascript"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="roh-takra-data.js"; a.click();
+  if(navigator.clipboard) navigator.clipboard.writeText(data).then(()=>toast("Données copiées + téléchargées ✓"), ()=>toast("Fichier téléchargé ✓"));
+  else toast("Fichier téléchargé ✓");
+};
+$("#resetBtn").onclick=()=>{
+  if(!confirm("Réinitialiser et revenir au contenu d'origine ? (efface tes ajouts dans ce navigateur)")) return;
+  ["videos","exams","cats","watched","titles"].forEach(k=>store.del(k));
+  location.reload();
+};
+
+/* ---------- book / sale ---------- */
+function renderBook(){
+  $("#bookTitle").textContent = book.title || "";
+  $("#bookAuthor").textContent = book.author || "";
+  $("#bookDesc").textContent = book.desc || "";
+  $("#bookPrice").textContent = book.price ? ("Prix : " + book.price) : "";
+  $("#bookCover").innerHTML = book.cover
+    ? `<img src="${book.cover}" alt="${(book.title||'').replace(/"/g,'&quot;')}">`
+    : `<div class="ph"><span class="ph-tag">Le livre</span><span class="ph-ar">أرواح تقرا</span><span class="ph-t">${book.title||""}</span></div>`;
+  $("#bookCta").innerHTML = book.buyUrl
+    ? `<a class="btn btn--primary" href="${book.buyUrl}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="17" height="17"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg> Acheter le livre</a>`
+    : "";
+}
+$("#orderBtn").onclick=()=>{
+  if(!book.whatsapp){ toast("Commande non configurée — ajoutez un numéro dans Gérer › Livre"); return; }
+  const name=$("#ordName").value.trim(), phone=$("#ordPhone").value.trim(), city=$("#ordCity").value.trim(), qty=$("#ordQty").value.trim()||"1";
+  if(!name||!phone){ toast("Indiquez au moins votre nom et votre téléphone"); return; }
+  const msg=`Bonjour, je souhaite commander le livre « ${book.title} » (x${qty}).\nNom : ${name}\nTél : ${phone}\nWilaya / ville : ${city}`;
+  window.open(`https://wa.me/${book.whatsapp.replace(/[^0-9]/g,"")}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
+};
+function fillBookForm(){
+  $("#bkTitle").value=book.title||""; $("#bkAuthor").value=book.author||""; $("#bkDesc").value=book.desc||"";
+  $("#bkPrice").value=book.price||""; $("#bkWa").value=book.whatsapp||""; $("#bkBuy").value=book.buyUrl||""; $("#bkCover").value=book.cover||"";
+}
+$("#saveBookBtn").onclick=()=>{
+  book={ title:$("#bkTitle").value.trim(), author:$("#bkAuthor").value.trim(), desc:$("#bkDesc").value.trim(),
+         price:$("#bkPrice").value.trim(), whatsapp:$("#bkWa").value.trim(), buyUrl:$("#bkBuy").value.trim(), cover:$("#bkCover").value.trim() };
+  store.set("book",book); renderBook(); toast("Livre enregistré ✓");
+};
+
+/* ---------- nav / misc ---------- */
+$("#burger").onclick=()=>$("#nav").classList.toggle("show");
+$$("#nav a").forEach(a=>a.onclick=()=>$("#nav").classList.remove("show"));
+
+/* reveal on scroll */
+let io;
+function observeReveal(){
+  if(!("IntersectionObserver" in window)){ $$(".reveal").forEach(e=>e.classList.add("in")); return; }
+  if(!io) io=new IntersectionObserver((ents)=>ents.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+  $$(".reveal:not(.in)").forEach(e=>io.observe(e));
+}
+
+function renderAll(){ renderGrid(); renderFeatured(); }
+
+/* search (debounced) */
+let qt;
+$("#search").addEventListener("input",e=>{ clearTimeout(qt); qt=setTimeout(()=>{ query=e.target.value.trim().toLowerCase(); renderGrid(); },140); });
+$("#examSearch").addEventListener("input",e=>{ examQuery=e.target.value.trim().toLowerCase(); renderExams(); });
+
+/* init */
+renderAll();
+renderExams();
+renderBook();
+observeReveal();
+enrichTitles();
+</script>
+</body>
+</html>
